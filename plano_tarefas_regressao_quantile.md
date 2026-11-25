@@ -28,7 +28,7 @@ Este plano transforma a proposta num fluxo de trabalho executável. Os passos se
   - [X] Incluir um `README.md` com instruções para instalar dependências e executar o projeto.
 
 ## 1.2. Criar a estrutura de diretórios
-- [ ] Criar uma estrutura semelhante à seguinte:
+- [X] Criar uma estrutura semelhante à seguinte:
 
 ```text
 quantile-regression-project/
