@@ -61,18 +61,18 @@ quantile-regression-project/
 - [ ] Manter os notebooks para exploração e análise; colocar a implementação reutilizável em `src/`.
 
 ## 1.3. Preparar o ambiente Python
-- [ ] Confirmar a versão de Python a utilizar: **Python 3.11**, conforme a proposta.
-- [ ] Criar um ambiente virtual.
-- [ ] Instalar:
-  - [ ] NumPy.
-  - [ ] Pandas.
-  - [ ] scikit-learn.
-  - [ ] Matplotlib.
-  - [ ] Seaborn.
-  - [ ] Jupyter.
-- [ ] Registar as versões das bibliotecas em `requirements.txt` (idealmente com versões fixas, para permitir reproduzir os resultados).
-- [ ] Confirmar que o ambiente consegue importar todas as bibliotecas.
-- [ ] Registar no `README.md` os comandos necessários para configurar e executar o projeto.
+- [X] Confirmar a versão de Python a utilizar: **Python 3.11**, conforme a proposta.
+- [X] Criar um ambiente virtual.
+- [X] Instalar:
+  - [X] NumPy.
+  - [X] Pandas.
+  - [X] scikit-learn.
+  - [X] Matplotlib.
+  - [X] Seaborn.
+  - [X] Jupyter.
+- [X] Registar as versões das bibliotecas em `requirements.txt` (idealmente com versões fixas, para permitir reproduzir os resultados).
+- [X] Confirmar que o ambiente consegue importar todas as bibliotecas.
+- [X] Registar no `README.md` os comandos necessários para configurar e executar o projeto.
 
 ---
 
