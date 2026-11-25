@@ -11,21 +11,21 @@ Este plano transforma a proposta num fluxo de trabalho executável. Os passos se
 # 1. Preparação do projeto
 
 ## 1.1. Definir a organização do trabalho
-- [ ] Fazer uma reunião inicial do grupo e confirmar que todos compreendem:
-  - [ ] A diferença entre prever a média condicional (MSE) e prever quantis condicionais (pinball loss).
-  - [ ] O significado dos quantis 0.1, 0.5 e 0.9.
-  - [ ] O significado de cobertura e largura de um intervalo de previsão.
-- [ ] Dividir responsabilidades iniciais:
-  - [ ] Responsável pela recolha e inspeção dos datasets.
-  - [ ] Responsável pela implementação do pipeline de treino e validação.
-  - [ ] Responsável pelas métricas e visualizações.
-  - [ ] Todos revêm os resultados, a metodologia e o relatório.
-- [ ] Definir um calendário interno com datas para implementação, experiências, análise e relatório.
-- [ ] Criar um repositório Git e definir regras simples:
-  - [ ] Um ramo principal estável.
-  - [ ] Commits pequenos e descritivos.
-  - [ ] Não versionar ambientes virtuais, ficheiros temporários ou datasets que possam ser obtidos automaticamente.
-  - [ ] Incluir um `README.md` com instruções para instalar dependências e executar o projeto.
+- [X] Fazer uma reunião inicial do grupo e confirmar que todos compreendem:
+  - [X] A diferença entre prever a média condicional (MSE) e prever quantis condicionais (pinball loss).
+  - [X] O significado dos quantis 0.1, 0.5 e 0.9.
+  - [X] O significado de cobertura e largura de um intervalo de previsão.
+- [X] Dividir responsabilidades iniciais:
+  - [X] Responsável pela recolha e inspeção dos datasets.
+  - [X] Responsável pela implementação do pipeline de treino e validação.
+  - [X] Responsável pelas métricas e visualizações.
+  - [X] Todos revêm os resultados, a metodologia e o relatório.
+- [X] Definir um calendário interno com datas para implementação, experiências, análise e relatório.
+- [X] Criar um repositório Git e definir regras simples:
+  - [X] Um ramo principal estável.
+  - [X] Commits pequenos e descritivos.
+  - [X] Não versionar ambientes virtuais, ficheiros temporários ou datasets que possam ser obtidos automaticamente.
+  - [X] Incluir um `README.md` com instruções para instalar dependências e executar o projeto.
 
 ## 1.2. Criar a estrutura de diretórios
 - [ ] Criar uma estrutura semelhante à seguinte:
