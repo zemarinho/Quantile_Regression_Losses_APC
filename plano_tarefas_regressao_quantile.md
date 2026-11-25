@@ -79,17 +79,14 @@ quantile-regression-project/
 # 2. Estudar e formalizar a metodologia
 
 ## 2.1. Compreender as funções de perda
-- [ ] Registar a expressão da Pinball Loss para um quantil \(\tau\):
+- [ ] Registar a expressão da Pinball Loss para um quantil $(\tau)$:
 
-\[
-L_\tau(y,\hat y)=
-\max\left(\tau(y-\hat y),(\tau-1)(y-\hat y)\right)
-\]
+  - [ ] $L_{\tau(y,\hat y)}=\max\left(\tau(y-\hat y),(\tau-1)(y-\hat y)\right)$
 
-- [ ] Confirmar a interpretação:
-  - [ ] \(\tau=0.1\): estima o percentil condicional 10%.
-  - [ ] \(\tau=0.5\): estima a mediana condicional.
-  - [ ] \(\tau=0.9\): estima o percentil condicional 90%.
+- [X] Confirmar a interpretação:
+  - [X] $(\tau=0.1)$: estima o percentil condicional 10%.
+  - [X] $(\tau=0.5)$: estima a mediana condicional.
+  - [X] $(\tau=0.9)$: estima o percentil condicional 90%.
 - [ ] Registar que minimizar o erro quadrático conduz à estimativa da média condicional, enquanto minimizar a Pinball Loss conduz ao quantil condicional escolhido.
 - [ ] Perceber que a Pinball Loss é assimétrica: subestimar e sobrestimar têm custos diferentes, consoante o quantil \(\tau\).
 - [ ] Ler pelo menos a referência fundamental de Koenker e Bassett (1978).
