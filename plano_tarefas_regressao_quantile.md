@@ -87,8 +87,8 @@ quantile-regression-project/
   - [X] $(\tau=0.1)$: estima o percentil condicional 10%.
   - [X] $(\tau=0.5)$: estima a mediana condicional.
   - [X] $(\tau=0.9)$: estima o percentil condicional 90%.
-- [ ] Registar que minimizar o erro quadrático conduz à estimativa da média condicional, enquanto minimizar a Pinball Loss conduz ao quantil condicional escolhido.
-- [ ] Perceber que a Pinball Loss é assimétrica: subestimar e sobrestimar têm custos diferentes, consoante o quantil \(\tau\).
+- [X] Registar que minimizar o erro quadrático conduz à estimativa da média condicional, enquanto minimizar a Pinball Loss conduz ao quantil condicional escolhido.
+- [X] Perceber que a Pinball Loss é assimétrica: subestimar e sobrestimar têm custos diferentes, consoante o quantil \(\tau\).
 - [ ] Ler pelo menos a referência fundamental de Koenker e Bassett (1978).
 - [ ] Consultar Meinshausen (2006) para enquadrar métodos de quantis baseados em árvores/ensembles. Não confundir Quantile Regression Forests com o Gradient Boosting que será implementado.
 
