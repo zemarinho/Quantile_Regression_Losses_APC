@@ -51,7 +51,7 @@ quantile-regression-project/
 └── README.md
 ```
 
-- [ ] Definir a função de cada módulo:
+- [X] Definir a função de cada módulo:
   - `data.py`: carregar e identificar os datasets.
   - `preprocessing.py`: separar dados e ajustar transformações.
   - `models.py`: construir os modelos e respetivas configurações.
@@ -93,14 +93,14 @@ quantile-regression-project/
 - [ ] Consultar Meinshausen (2006) para enquadrar métodos de quantis baseados em árvores/ensembles. Não confundir Quantile Regression Forests com o Gradient Boosting que será implementado.
 
 ## 2.2. Fixar a matriz experimental
-- [ ] Definir os quatro modelos a treinar em cada dataset:
+- [X] Definir os quatro modelos a treinar em cada dataset:
   1. Gradient Boosting com `loss="squared_error"`.
   2. Gradient Boosting com `loss="quantile"` e `alpha=0.1`.
   3. Gradient Boosting com `loss="quantile"` e `alpha=0.5`.
   4. Gradient Boosting com `loss="quantile"` e `alpha=0.9`.
-- [ ] Garantir que os três modelos quantílicos diferem apenas no quantil pretendido, mantendo a arquitetura e o protocolo comparáveis.
-- [ ] Definir antecipadamente as métricas e os gráficos que serão produzidos, evitando escolher métricas depois de observar os resultados.
-- [ ] Definir a unidade de análise: resultados por dataset e, depois, comparação entre datasets.
+- [X] Garantir que os três modelos quantílicos diferem apenas no quantil pretendido, mantendo a arquitetura e o protocolo comparáveis.
+- [X] Definir antecipadamente as métricas e os gráficos que serão produzidos, evitando escolher métricas depois de observar os resultados.
+- [X] Definir a unidade de análise: resultados por dataset e, depois, comparação entre datasets.
 
 ---
 
@@ -109,92 +109,92 @@ quantile-regression-project/
 A proposta seleciona três datasets tabulares com alvos contínuos.
 
 ## 3.1. Concrete Compressive Strength (UCI)
-- [ ] Obter o dataset Concrete Compressive Strength na fonte UCI.
-- [ ] Guardar o ficheiro original em `data/raw/`.
-- [ ] Consultar a documentação para identificar as colunas e unidades.
-- [ ] Carregar os dados com Pandas.
-- [ ] Confirmar as dimensões esperadas: aproximadamente **1030 amostras e 8 features**.
-- [ ] Identificar como variável-alvo a resistência à compressão (`Concrete compressive strength`, em MPa).
-- [ ] Separar as oito variáveis explicativas da variável-alvo.
-- [ ] Verificar valores omissos, duplicados, tipos de dados e valores fora do intervalo plausível.
+- [X] Obter o dataset Concrete Compressive Strength na fonte UCI.
+- [X] Guardar o ficheiro original em `data/raw/`.
+- [X] Consultar a documentação para identificar as colunas e unidades.
+- [X] Carregar os dados com Pandas.
+- [X] Confirmar as dimensões esperadas: aproximadamente **1030 amostras e 8 features**.
+- [X] Identificar como variável-alvo a resistência à compressão (`Concrete compressive strength`, em MPa).
+- [X] Separar as oito variáveis explicativas da variável-alvo.
+- [X] Verificar valores omissos, duplicados, tipos de dados e valores fora do intervalo plausível.
 - [ ] Guardar um resumo descritivo: mínimo, máximo, média, desvio-padrão e quantis de cada variável.
 
 ## 3.2. Energy Efficiency (UCI)
-- [ ] Obter o dataset Energy Efficiency na fonte UCI.
-- [ ] Guardar o ficheiro original em `data/raw/`.
-- [ ] Consultar a documentação e confirmar o significado das features e dos alvos.
-- [ ] Carregar os dados com Pandas.
-- [ ] Confirmar as dimensões esperadas: **768 amostras e 8 features**.
-- [ ] Selecionar **Heating Load** como variável-alvo, conforme a proposta.
-- [ ] Não utilizar Cooling Load como alvo principal deste estudo.
-- [ ] Verificar valores omissos, duplicados, tipos de dados e distribuição das variáveis.
-- [ ] Registar as unidades indicadas na documentação da fonte.
+- [X] Obter o dataset Energy Efficiency na fonte UCI.
+- [X] Guardar o ficheiro original em `data/raw/`.
+- [X] Consultar a documentação e confirmar o significado das features e dos alvos.
+- [X] Carregar os dados com Pandas.
+- [X] Confirmar as dimensões esperadas: **768 amostras e 8 features**.
+- [X] Selecionar **Heating Load** como variável-alvo, conforme a proposta.
+- [X] Não utilizar Cooling Load como alvo principal deste estudo.
+- [X] Verificar valores omissos, duplicados, tipos de dados e distribuição das variáveis.
+- [X] Registar as unidades indicadas na documentação da fonte.
 
 ## 3.3. California Housing (scikit-learn)
-- [ ] Obter o dataset através de `sklearn.datasets.fetch_california_housing`.
-- [ ] Guardar os dados obtidos em `data/raw/` ou garantir que o carregamento é reproduzível.
-- [ ] Confirmar as dimensões esperadas: **20 640 amostras e 8 features**.
-- [ ] Utilizar `MedHouseVal` como variável-alvo.
-- [ ] Registar que o alvo está expresso em centenas de milhares de dólares (unidade de $100k).
-- [ ] Inspecionar a distribuição do alvo, incluindo a concentração de observações no limite superior.
-- [ ] Registar explicitamente a limitação de censura/limite superior do alvo: esta característica pode afetar a interpretação do quantil 0.9 e dos intervalos.
+- [X] Obter o dataset através de `sklearn.datasets.fetch_california_housing`.
+- [X] Guardar os dados obtidos em `data/raw/` ou garantir que o carregamento é reproduzível.
+- [X] Confirmar as dimensões esperadas: **20 640 amostras e 8 features**.
+- [X] Utilizar `MedHouseVal` como variável-alvo.
+- [X] Registar que o alvo está expresso em centenas de milhares de dólares (unidade de $100k).
+- [X] Inspecionar a distribuição do alvo, incluindo a concentração de observações no limite superior.
+- [X] Registar explicitamente a limitação de censura/limite superior do alvo: esta característica pode afetar a interpretação do quantil 0.9 e dos intervalos.
 
 ## 3.4. Criar uma rotina comum de inspeção
 - [ ] Implementar uma função que receba `X` e `y` e apresente:
-  - [ ] Número de amostras e features.
+  - [X] Número de amostras e features.
   - [ ] Tipos de dados.
-  - [ ] Número de valores omissos.
-  - [ ] Número de linhas duplicadas.
-  - [ ] Estatísticas descritivas.
-  - [ ] Histograma do alvo.
+  - [X] Número de valores omissos.
+  - [X] Número de linhas duplicadas.
+  - [X] Estatísticas descritivas.
+  - [X] Histograma do alvo.
   - [ ] Boxplot do alvo.
   - [ ] Matriz de correlação das features e do alvo.
-- [ ] Executar a rotina nos três datasets.
-- [ ] Guardar as tabelas e figuras em `results/`.
-- [ ] Anotar diferenças relevantes entre datasets: dimensão, dispersão do alvo, assimetria, valores extremos e possíveis limitações.
+- [X] Executar a rotina nos três datasets.
+- [X] Guardar as tabelas e figuras em `results/`.
+- [X] Anotar diferenças relevantes entre datasets: dimensão, dispersão do alvo, assimetria, valores extremos e possíveis limitações.
 
 ---
 
 # 4. Definir a divisão dos dados e o pré-processamento
 
 ## 4.1. Fazer a divisão treino/teste
-- [ ] Para cada dataset, separar:
+- [X] Para cada dataset, separar:
   - **80%** para treino.
   - **20%** para teste.
-- [ ] Utilizar um `random_state` fixo e documentado.
-- [ ] Guardar os índices ou garantir que a mesma divisão é reutilizada por todos os modelos do mesmo dataset.
-- [ ] Não utilizar o conjunto de teste para escolher hiperparâmetros, selecionar modelos ou tomar decisões de pré-processamento.
-- [ ] Confirmar que todos os modelos são avaliados exatamente nas mesmas observações de teste.
+- [X] Utilizar um `random_state` fixo e documentado.
+- [X] Guardar os índices ou garantir que a mesma divisão é reutilizada por todos os modelos do mesmo dataset.
+- [X] Não utilizar o conjunto de teste para escolher hiperparâmetros, selecionar modelos ou tomar decisões de pré-processamento.
+- [X] Confirmar que todos os modelos são avaliados exatamente nas mesmas observações de teste.
 
 ## 4.2. Implementar o pré-processamento
-- [ ] Separar claramente as operações de treino e de teste.
-- [ ] Ajustar o `StandardScaler` **exclusivamente aos dados de treino**.
-- [ ] Aplicar ao conjunto de teste apenas a transformação já ajustada no treino.
-- [ ] Evitar qualquer operação que utilize estatísticas do conjunto de teste durante o treino.
-- [ ] Implementar o pré-processamento com `Pipeline`/`ColumnTransformer` quando adequado, para reduzir o risco de data leakage durante a validação cruzada.
+- [X] Separar claramente as operações de treino e de teste.
+- [X] Ajustar o `StandardScaler` **exclusivamente aos dados de treino**.
+- [X] Aplicar ao conjunto de teste apenas a transformação já ajustada no treino.
+- [X] Evitar qualquer operação que utilize estatísticas do conjunto de teste durante o treino.
+- [X] Implementar o pré-processamento com `Pipeline`/`ColumnTransformer` quando adequado, para reduzir o risco de data leakage durante a validação cruzada.
 - [ ] Documentar que o Gradient Boosting baseado em árvores normalmente não necessita de normalização/standardização. Ainda assim, como a proposta especifica standard scaling, manter o procedimento no protocolo principal e, se houver tempo, testar sem scaling como experiência complementar. Não misturar os resultados dessa experiência com os resultados principais.
 
 ## 4.3. Validar o pipeline
-- [ ] Confirmar que o número de amostras de treino e teste corresponde à divisão 80/20.
-- [ ] Confirmar que `X_train` e `X_test` têm as mesmas colunas e a mesma ordem.
-- [ ] Confirmar que o scaler foi ajustado apenas com `X_train`.
-- [ ] Confirmar que não existem valores omissos ou tipos incompatíveis que impeçam o treino.
-- [ ] Guardar a configuração da divisão e do pré-processamento para permitir reproduzir as experiências.
+- [X] Confirmar que o número de amostras de treino e teste corresponde à divisão 80/20.
+- [X] Confirmar que `X_train` e `X_test` têm as mesmas colunas e a mesma ordem.
+- [X] Confirmar que o scaler foi ajustado apenas com `X_train`.
+- [X] Confirmar que não existem valores omissos ou tipos incompatíveis que impeçam o treino.
+- [X] Guardar a configuração da divisão e do pré-processamento para permitir reproduzir as experiências.
 
 ---
 
 # 5. Implementar os modelos
 
 ## 5.1. Criar uma função de construção de modelos
-- [ ] Implementar uma função que receba o tipo de perda e os hiperparâmetros.
-- [ ] Para o modelo de referência, construir `GradientBoostingRegressor(loss="squared_error", ...)`.
-- [ ] Para os modelos quantílicos, construir:
+- [X] Implementar uma função que receba o tipo de perda e os hiperparâmetros.
+- [X] Para o modelo de referência, construir `GradientBoostingRegressor(loss="squared_error", ...)`.
+- [X] Para os modelos quantílicos, construir:
   - `GradientBoostingRegressor(loss="quantile", alpha=0.1, ...)`.
   - `GradientBoostingRegressor(loss="quantile", alpha=0.5, ...)`.
   - `GradientBoostingRegressor(loss="quantile", alpha=0.9, ...)`.
-- [ ] Confirmar na documentação da versão instalada do scikit-learn que os parâmetros e valores de `loss` são suportados.
-- [ ] Utilizar o mesmo conjunto de hiperparâmetros estruturais nos quatro modelos, salvo se a validação cruzada justificar uma configuração diferente.
-- [ ] Fixar `random_state` nos estimadores para reduzir variação entre execuções.
+- [X] Confirmar na documentação da versão instalada do scikit-learn que os parâmetros e valores de `loss` são suportados.
+- [X] Utilizar o mesmo conjunto de hiperparâmetros estruturais nos quatro modelos, salvo se a validação cruzada justificar uma configuração diferente.
+- [X] Fixar `random_state` nos estimadores para reduzir variação entre execuções.
 
 ## 5.2. Definir os hiperparâmetros a testar
 - [ ] Escolher um espaço de pesquisa pequeno e justificável, adequado ao tempo disponível.
@@ -233,9 +233,9 @@ A proposta seleciona três datasets tabulares com alvos contínuos.
 Todas as métricas principais devem ser calculadas no conjunto de teste, que não participou na afinação dos modelos.
 
 ## 6.1. RMSE — Root Mean Squared Error
-- [ ] Implementar ou utilizar `mean_squared_error` e calcular a raiz quadrada.
-- [ ] Aplicar a métrica às previsões do modelo MSE e às previsões do modelo quantílico \(\tau=0.5\).
-- [ ] Registar a unidade original do alvo.
+- [X] Implementar ou utilizar `mean_squared_error` e calcular a raiz quadrada.
+- [X] Aplicar a métrica às previsões do modelo MSE e às previsões do modelo quantílico \(\tau=0.5\).
+- [X] Registar a unidade original do alvo.
 - [ ] Interpretar o RMSE como uma métrica que penaliza mais fortemente erros absolutos elevados.
 
 \[
@@ -243,9 +243,9 @@ RMSE=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2}
 \]
 
 ## 6.2. MAE — Mean Absolute Error
-- [ ] Implementar ou utilizar `mean_absolute_error`.
-- [ ] Calcular a métrica para o modelo MSE e para o modelo quantílico \(\tau=0.5\).
-- [ ] Registar a unidade original do alvo.
+- [X] Implementar ou utilizar `mean_absolute_error`.
+- [X] Calcular a métrica para o modelo MSE e para o modelo quantílico \(\tau=0.5\).
+- [X] Registar a unidade original do alvo.
 - [ ] Comparar RMSE e MAE para perceber se existem erros extremos com influência significativa.
 
 \[
@@ -253,11 +253,11 @@ MAE=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat y_i|
 \]
 
 ## 6.3. Pinball Loss
-- [ ] Implementar uma função genérica que receba `y_true`, `y_pred` e \(\tau\).
-- [ ] Calcular a Pinball Loss para \(\tau=0.1\), \(0.5\) e \(0.9\).
-- [ ] Comparar os resultados dos modelos quantílicos no quantil correspondente.
-- [ ] Se for útil para análise, calcular também a Pinball Loss de cada previsão noutros níveis de quantil, deixando claro que o modelo não foi treinado para esse nível.
-- [ ] Verificar a implementação com exemplos simples em que a previsão fica acima e abaixo do valor real.
+- [X] Implementar uma função genérica que receba `y_true`, `y_pred` e \(\tau\).
+- [X] Calcular a Pinball Loss para \(\tau=0.1\), \(0.5\) e \(0.9\).
+- [X] Comparar os resultados dos modelos quantílicos no quantil correspondente.
+- [X] Se for útil para análise, calcular também a Pinball Loss de cada previsão noutros níveis de quantil, deixando claro que o modelo não foi treinado para esse nível.
+- [X] Verificar a implementação com exemplos simples em que a previsão fica acima e abaixo do valor real.
 
 \[
 L_\tau(y,\hat y)=
@@ -265,42 +265,42 @@ L_\tau(y,\hat y)=
 \]
 
 ## 6.4. PICP — Prediction Interval Coverage Probability
-- [ ] Construir, para cada amostra de teste, o intervalo:
+- [X] Construir, para cada amostra de teste, o intervalo:
   \[
   [\hat q_{0.1}(x_i),\hat q_{0.9}(x_i)]
   \]
-- [ ] Contar as amostras cujo valor real está dentro do intervalo.
-- [ ] Calcular a proporção de observações cobertas:
+- [X] Contar as amostras cujo valor real está dentro do intervalo.
+- [X] Calcular a proporção de observações cobertas:
 
 \[
 PICP=\frac{1}{n}\sum_{i=1}^{n}
 \mathbb{1}\left[\hat q_{0.1}(x_i)\leq y_i\leq\hat q_{0.9}(x_i)\right]
 \]
 
-- [ ] Apresentar o resultado em percentagem.
-- [ ] Comparar o valor obtido com a cobertura nominal de **80%**.
+- [X] Apresentar o resultado em percentagem.
+- [X] Comparar o valor obtido com a cobertura nominal de **80%**.
 - [ ] Não interpretar uma cobertura próxima de 80% como prova suficiente de qualidade: um intervalo excessivamente largo também pode atingir cobertura elevada.
 
 ## 6.5. MPIW — Mean Prediction Interval Width
-- [ ] Para cada amostra, calcular a largura do intervalo:
+- [X] Para cada amostra, calcular a largura do intervalo:
   \[
   w_i=\hat q_{0.9}(x_i)-\hat q_{0.1}(x_i)
   \]
-- [ ] Calcular a largura média:
+- [X] Calcular a largura média:
 
 \[
 MPIW=\frac{1}{n}\sum_{i=1}^{n}
 \left(\hat q_{0.9}(x_i)-\hat q_{0.1}(x_i)\right)
 \]
 
-- [ ] Registar a unidade original do alvo.
+- [X] Registar a unidade original do alvo.
 - [ ] Interpretar MPIW em conjunto com PICP: interessa obter intervalos estreitos sem perder a cobertura pretendida.
-- [ ] Verificar se existem larguras negativas, o que pode indicar cruzamento dos quantis.
+- [X] Verificar se existem larguras negativas, o que pode indicar cruzamento dos quantis.
 
 ## 6.6. Tratar o cruzamento de quantis
-- [ ] Verificar, para cada amostra, se \(\hat q_{0.1}(x_i)\leq\hat q_{0.9}(x_i)\).
-- [ ] Contar e reportar os casos em que o quantil 0.1 excede o quantil 0.9.
-- [ ] Não corrigir silenciosamente as previsões antes de calcular as métricas.
+- [X] Verificar, para cada amostra, se \(\hat q_{0.1}(x_i)\leq\hat q_{0.9}(x_i)\).
+- [X] Contar e reportar os casos em que o quantil 0.1 excede o quantil 0.9.
+- [X] Não corrigir silenciosamente as previsões antes de calcular as métricas.
 - [ ] Se decidirem aplicar uma correção (por exemplo, ordenar os dois limites), definir essa regra antecipadamente, explicar no relatório e apresentar, idealmente, resultados antes e depois da correção.
 - [ ] Discutir o cruzamento como uma limitação possível da estimação independente dos quantis.
 
@@ -314,10 +314,10 @@ MPIW=\frac{1}{n}\sum_{i=1}^{n}
 - [ ] Calcular e guardar todas as métricas.
 - [ ] Repetir o processo para Energy Efficiency, utilizando Heating Load.
 - [ ] Repetir o processo para California Housing.
-- [ ] Confirmar que as divisões treino/teste e os critérios de avaliação são consistentes entre modelos dentro de cada dataset.
+- [X] Confirmar que as divisões treino/teste e os critérios de avaliação são consistentes entre modelos dentro de cada dataset.
 
 ## 7.2. Guardar resultados de forma estruturada
-- [ ] Criar uma tabela de métricas com, pelo menos:
+- [X] Criar uma tabela de métricas com, pelo menos:
   - Dataset.
   - Tipo de modelo/perda.
   - Quantil \(\alpha\), quando aplicável.
@@ -328,25 +328,25 @@ MPIW=\frac{1}{n}\sum_{i=1}^{n}
   - PICP, para o intervalo 0.1–0.9.
   - MPIW, para o intervalo 0.1–0.9.
   - Percentagem de cruzamento dos quantis.
-- [ ] Guardar a tabela em CSV em `results/metrics/`.
-- [ ] Guardar também as previsões individuais, para permitir refazer gráficos e análises sem voltar a treinar.
-- [ ] Guardar configurações, seeds e versões das bibliotecas usadas em cada execução.
-- [ ] Confirmar que uma execução repetida com a mesma configuração produz resultados consistentes.
+- [X] Guardar a tabela em CSV em `results/metrics/`.
+- [X] Guardar também as previsões individuais, para permitir refazer gráficos e análises sem voltar a treinar.
+- [X] Guardar configurações, seeds e versões das bibliotecas usadas em cada execução.
+- [X] Confirmar que uma execução repetida com a mesma configuração produz resultados consistentes.
 
 ---
 
 # 8. Criar visualizações
 
 ## 8.1. Distribuição dos alvos
-- [ ] Criar um histograma do alvo para cada dataset.
-- [ ] Assinalar assimetria, dispersão, concentração em limites e possíveis valores extremos.
+- [X] Criar um histograma do alvo para cada dataset.
+- [X] Assinalar assimetria, dispersão, concentração em limites e possíveis valores extremos.
 - [ ] Utilizar estas figuras para contextualizar as diferenças de desempenho entre datasets.
 
 ## 8.2. Comparação de erros pontuais
-- [ ] Criar gráficos de barras de RMSE para MSE vs. quantil 0.5.
-- [ ] Criar gráficos de barras de MAE para MSE vs. quantil 0.5.
-- [ ] Separar os datasets ou utilizar uma organização visual que permita comparar sem misturar escalas incompatíveis.
-- [ ] Identificar explicitamente que MSE estima a média condicional e \(\tau=0.5\) estima a mediana condicional.
+- [X] Criar gráficos de barras de RMSE para MSE vs. quantil 0.5.
+- [X] Criar gráficos de barras de MAE para MSE vs. quantil 0.5.
+- [X] Separar os datasets ou utilizar uma organização visual que permita comparar sem misturar escalas incompatíveis.
+- [X] Identificar explicitamente que MSE estima a média condicional e \(\tau=0.5\) estima a mediana condicional.
 
 ## 8.3. Comparação da Pinball Loss
 - [ ] Criar gráficos que comparem a Pinball Loss para os três quantis.
@@ -354,16 +354,16 @@ MPIW=\frac{1}{n}\sum_{i=1}^{n}
 - [ ] Evitar comparar diretamente magnitudes de datasets com escalas de alvo muito diferentes sem explicar essa limitação.
 
 ## 8.4. Visualizar intervalos de previsão
-- [ ] Para cada dataset, selecionar um subconjunto representativo de observações de teste.
-- [ ] Ordenar as observações por valor real ou por uma feature relevante, conforme o gráfico.
-- [ ] Representar o valor real e a banda entre \(\hat q_{0.1}\) e \(\hat q_{0.9}\).
-- [ ] Distinguir observações cobertas e não cobertas pelo intervalo.
-- [ ] Incluir rótulos, unidades e legenda.
-- [ ] Não escolher apenas exemplos em que os intervalos funcionam bem; documentar o critério de seleção.
+- [X] Para cada dataset, selecionar um subconjunto representativo de observações de teste.
+- [X] Ordenar as observações por valor real ou por uma feature relevante, conforme o gráfico.
+- [X] Representar o valor real e a banda entre \(\hat q_{0.1}\) e \(\hat q_{0.9}\).
+- [X] Distinguir observações cobertas e não cobertas pelo intervalo.
+- [X] Incluir rótulos, unidades e legenda.
+- [X] Não escolher apenas exemplos em que os intervalos funcionam bem; documentar o critério de seleção.
 
 ## 8.5. Visualizar cobertura e largura
-- [ ] Criar um gráfico de PICP por dataset, com uma linha de referência em 80%.
-- [ ] Criar um gráfico de MPIW por dataset.
+- [X] Criar um gráfico de PICP por dataset, com uma linha de referência em 80%.
+- [X] Criar um gráfico de MPIW por dataset.
 - [ ] Analisar PICP e MPIW em conjunto.
 - [ ] Se houver tempo, estudar a relação entre largura do intervalo e valor previsto, para perceber se a incerteza estimada varia com as features ou com a região do alvo.
 
@@ -406,15 +406,15 @@ MPIW=\frac{1}{n}\sum_{i=1}^{n}
 # 10. Verificações de qualidade e reprodutibilidade
 
 - [ ] Confirmar que o conjunto de teste nunca foi usado na afinação dos modelos.
-- [ ] Confirmar que o scaler foi ajustado apenas com dados de treino em cada fold e no treino final.
-- [ ] Confirmar que todos os modelos de um dataset usam a mesma divisão treino/teste.
-- [ ] Confirmar que as métricas são calculadas sobre as mesmas observações.
-- [ ] Testar as funções de métricas com pequenos exemplos calculados manualmente.
-- [ ] Verificar se as previsões e métricas não contêm `NaN` ou valores infinitos.
-- [ ] Verificar a existência de cruzamento de quantis.
-- [ ] Confirmar que os resultados guardados correspondem à configuração documentada.
+- [X] Confirmar que o scaler foi ajustado apenas com dados de treino em cada fold e no treino final.
+- [X] Confirmar que todos os modelos de um dataset usam a mesma divisão treino/teste.
+- [X] Confirmar que as métricas são calculadas sobre as mesmas observações.
+- [X] Testar as funções de métricas com pequenos exemplos calculados manualmente.
+- [X] Verificar se as previsões e métricas não contêm `NaN` ou valores infinitos.
+- [X] Verificar a existência de cruzamento de quantis.
+- [X] Confirmar que os resultados guardados correspondem à configuração documentada.
 - [ ] Executar o projeto desde o início, seguindo apenas as instruções do `README.md`.
-- [ ] Garantir que os gráficos podem ser regenerados a partir dos resultados guardados, sem voltar a treinar os modelos.
+- [X] Garantir que os gráficos podem ser regenerados a partir dos resultados guardados, sem voltar a treinar os modelos.
 
 ---
 
