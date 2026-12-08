@@ -1,0 +1,4 @@
+dataset_key,dataset_name,target_col,target_label,unit,n_samples,n_features,missing_features,missing_target,total_missing,duplicate_rows,target_mean,target_std,target_min,target_q10,target_q25,target_median,target_q75,target_q90,target_max,target_skew
+concrete,Concrete Compressive Strength (UCI),Concrete_compressive_strength,Compressive Strength (MPa),MPa,1030,8,0,0,0,25,35.817961165048544,16.705741961912512,2.33,14.2,23.71,34.445,46.135000000000005,58.82,82.6,0.41697728841071807
+energy,Energy Efficiency (UCI),Y1,Heating Load (kWh/m²),kWh/m²,768,8,0,0,0,0,22.307200520833334,10.090195732006158,6.01,11.217,12.9925,18.95,31.6675,36.703,43.1,0.360448886462131
+california,California Housing (scikit-learn),MedHouseVal,Median House Value ($100k),$100k,20640,8,0,0,0,0,2.0685581690891475,1.1539561587441385,0.14999,0.823,1.196,1.797,2.6472499999999997,3.766,5.00001,0.9777632739098341
