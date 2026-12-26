@@ -144,3 +144,54 @@ def evaluate_predictions(
         **crossing,
         **tails,
     }
+
+
+def sort_quantile_predictions(
+    q10: ArrayLike, q50: ArrayLike, q90: ArrayLike
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Apply post-hoc sorting so that q10 <= q50 <= q90 for every sample."""
+    p10 = _to_1d_float(q10, "q10")
+    p50 = _to_1d_float(q50, "q50")
+    p90 = _to_1d_float(q90, "q90")
+    stacked = np.vstack([p10, p50, p90])
+    sorted_arr = np.sort(stacked, axis=0)
+    return sorted_arr[0], sorted_arr[1], sorted_arr[2]
+
+
+def evaluate_predictions_with_sorting(
+    y_true: ArrayLike, predictions: dict[str, ArrayLike]
+) -> dict[str, float]:
+    """Evaluate raw (pre-sorting) and post-hoc sorted quantile metrics."""
+    yt = _to_1d_float(y_true, "y_true")
+    y_q10 = _to_1d_float(predictions["q10"], "q10")
+    y_q50 = _to_1d_float(predictions["q50"], "q50")
+    y_q90 = _to_1d_float(predictions["q90"], "q90")
+
+    base = evaluate_predictions(yt, predictions)
+    mean_pinball = (
+        base["q10_pinball_01"] + base["q50_pinball_05"] + base["q90_pinball_09"]
+    ) / 3.0
+
+    s10, s50, s90 = sort_quantile_predictions(y_q10, y_q50, y_q90)
+    sorted_tails = compute_empirical_tail_rates(yt, s10, s50, s90)
+    sorted_q10_pb = compute_pinball_loss(yt, s10, alpha=0.1)
+    sorted_q50_pb = compute_pinball_loss(yt, s50, alpha=0.5)
+    sorted_q90_pb = compute_pinball_loss(yt, s90, alpha=0.9)
+
+    return {
+        **base,
+        "mean_quantile_pinball": float(mean_pinball),
+        "sorted_q50_rmse": compute_rmse(yt, s50),
+        "sorted_q50_mae": compute_mae(yt, s50),
+        "sorted_q10_pinball_01": sorted_q10_pb,
+        "sorted_q50_pinball_05": sorted_q50_pb,
+        "sorted_q90_pinball_09": sorted_q90_pb,
+        "sorted_mean_quantile_pinball": float(
+            (sorted_q10_pb + sorted_q50_pb + sorted_q90_pb) / 3.0
+        ),
+        "sorted_picp_80_pct": compute_picp(yt, s10, s90),
+        "sorted_mpiw_80": compute_mpiw(s10, s90),
+        "sorted_empirical_below_q10_pct": sorted_tails["empirical_below_q10_pct"],
+        "sorted_empirical_below_q50_pct": sorted_tails["empirical_below_q50_pct"],
+        "sorted_empirical_below_q90_pct": sorted_tails["empirical_below_q90_pct"],
+    }
