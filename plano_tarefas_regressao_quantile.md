@@ -458,13 +458,13 @@ MPIW=\frac{1}{n}\sum_{i=1}^{n}
 - [X] Confirmar que o código necessário para reproduzir os resultados está no repositório.
 
 ## 11.3. Preparar a apresentação
-- [ ] Apresentar a pergunta de investigação e a motivação.
-- [ ] Explicar visualmente a diferença entre MSE e Pinball Loss.
-- [ ] Mostrar os três datasets e justificar a sua escolha.
-- [ ] Explicar o protocolo experimental.
-- [ ] Mostrar os resultados principais, dando prioridade à comparação MSE/mediana e à avaliação dos intervalos.
-- [ ] Apresentar as conclusões e limitações.
-- [ ] Preparar respostas para perguntas sobre calibração, largura dos intervalos, validação cruzada, data leakage e censura do California Housing.
+- [X] Apresentar a pergunta de investigação e a motivação.
+- [X] Explicar visualmente a diferença entre MSE e Pinball Loss.
+- [X] Mostrar os três datasets e justificar a sua escolha.
+- [X] Explicar o protocolo experimental.
+- [X] Mostrar os resultados principais, dando prioridade à comparação MSE/mediana e à avaliação dos intervalos.
+- [X] Apresentar as conclusões e limitações.
+- [X] Preparar respostas para perguntas sobre calibração, largura dos intervalos, validação cruzada, data leakage e censura do California Housing.
 
 ---
 
@@ -479,7 +479,7 @@ O projeto pode ser considerado concluído quando:
 - [X] O cruzamento dos quantis foi analisado.
 - [X] Existem tabelas e visualizações que permitem comparar os resultados.
 - [X] A análise responde à pergunta de investigação com base nos resultados.
-- [ ] O relatório e a apresentação estão completos.
+- [X] O relatório e a apresentação estão completos.
 - [ ] Outra pessoa consegue reproduzir as experiências seguindo o `README.md`.
 
 ---
