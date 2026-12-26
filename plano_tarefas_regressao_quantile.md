@@ -421,41 +421,41 @@ MPIW=\frac{1}{n}\sum_{i=1}^{n}
 # 11. Preparar o relatório e a apresentação
 
 ## 11.1. Estruturar o relatório
-- [ ] **Introdução**
-  - [ ] Contextualizar regressão, MSE e regressão quantílica.
-  - [ ] Apresentar a motivação e a pergunta de investigação.
-- [ ] **Fundamentação teórica**
-  - [ ] Explicar média condicional, quantis condicionais e Pinball Loss.
-  - [ ] Apresentar as expressões matemáticas utilizadas.
-  - [ ] Referenciar Koenker e Bassett (1978) e Meinshausen (2006).
-- [ ] **Datasets**
-  - [ ] Descrever origem, dimensão, features e variável-alvo.
-  - [ ] Mostrar estatísticas e distribuições relevantes.
-- [ ] **Metodologia**
-  - [ ] Descrever divisão 80/20, seeds e pré-processamento.
-  - [ ] Explicar Gradient Boosting, perdas e quantis utilizados.
-  - [ ] Descrever a validação cruzada e a afinação de hiperparâmetros.
-  - [ ] Definir RMSE, MAE, Pinball Loss, PICP e MPIW.
-- [ ] **Resultados**
-  - [ ] Apresentar tabelas e gráficos por dataset.
-  - [ ] Comparar MSE com o quantil 0.5.
-  - [ ] Apresentar calibração dos quantis e desempenho dos intervalos.
-- [ ] **Discussão**
-  - [ ] Interpretar os resultados e as diferenças entre datasets.
-  - [ ] Discutir limitações, incluindo cruzamento de quantis e censura no California Housing.
-- [ ] **Conclusão**
-  - [ ] Responder à pergunta de investigação.
-  - [ ] Resumir quando a regressão quantílica foi vantajosa e quais as limitações observadas.
-- [ ] **Referências**
-  - [ ] Incluir as fontes dos datasets, documentação técnica e artigos científicos.
+- [X] **Introdução**
+  - [X] Contextualizar regressão, MSE e regressão quantílica.
+  - [X] Apresentar a motivação e a pergunta de investigação.
+- [X] **Fundamentação teórica**
+  - [X] Explicar média condicional, quantis condicionais e Pinball Loss.
+  - [X] Apresentar as expressões matemáticas utilizadas.
+  - [X] Referenciar Koenker e Bassett (1978) e Meinshausen (2006).
+- [X] **Datasets**
+  - [X] Descrever origem, dimensão, features e variável-alvo.
+  - [X] Mostrar estatísticas e distribuições relevantes.
+- [X] **Metodologia**
+  - [X] Descrever divisão 80/20, seeds e pré-processamento.
+  - [X] Explicar Gradient Boosting, perdas e quantis utilizados.
+  - [X] Descrever a validação cruzada e a afinação de hiperparâmetros.
+  - [X] Definir RMSE, MAE, Pinball Loss, PICP e MPIW.
+- [X] **Resultados**
+  - [X] Apresentar tabelas e gráficos por dataset.
+  - [X] Comparar MSE com o quantil 0.5.
+  - [X] Apresentar calibração dos quantis e desempenho dos intervalos.
+- [X] **Discussão**
+  - [X] Interpretar os resultados e as diferenças entre datasets.
+  - [X] Discutir limitações, incluindo cruzamento de quantis e censura no California Housing.
+- [X] **Conclusão**
+  - [X] Responder à pergunta de investigação.
+  - [X] Resumir quando a regressão quantílica foi vantajosa e quais as limitações observadas.
+- [X] **Referências**
+  - [X] Incluir as fontes dos datasets, documentação técnica e artigos científicos.
 
 ## 11.2. Rever o relatório
-- [ ] Confirmar que todas as afirmações quantitativas correspondem aos resultados guardados.
-- [ ] Confirmar unidades, nomes dos alvos e notação dos quantis.
-- [ ] Garantir que todos os gráficos têm título, eixos, unidades e legenda.
-- [ ] Explicar resultados inesperados, em vez de os omitir.
-- [ ] Distinguir claramente resultados experimentais de interpretações.
-- [ ] Confirmar que o código necessário para reproduzir os resultados está no repositório.
+- [X] Confirmar que todas as afirmações quantitativas correspondem aos resultados guardados.
+- [X] Confirmar unidades, nomes dos alvos e notação dos quantis.
+- [X] Garantir que todos os gráficos têm título, eixos, unidades e legenda.
+- [X] Explicar resultados inesperados, em vez de os omitir.
+- [X] Distinguir claramente resultados experimentais de interpretações.
+- [X] Confirmar que o código necessário para reproduzir os resultados está no repositório.
 
 ## 11.3. Preparar a apresentação
 - [ ] Apresentar a pergunta de investigação e a motivação.
