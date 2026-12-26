@@ -79,9 +79,9 @@ quantile-regression-project/
 # 2. Estudar e formalizar a metodologia
 
 ## 2.1. Compreender as funções de perda
-- [ ] Registar a expressão da Pinball Loss para um quantil $(\tau)$:
+- [X] Registar a expressão da Pinball Loss para um quantil $(\tau)$:
 
-  - [ ] $L_{\tau(y,\hat y)}=\max\left(\tau(y-\hat y),(\tau-1)(y-\hat y)\right)$
+  - [X] $L_{\tau(y,\hat y)}=\max\left(\tau(y-\hat y),(\tau-1)(y-\hat y)\right)$
 
 - [X] Confirmar a interpretação:
   - [X] $(\tau=0.1)$: estima o percentil condicional 10%.
@@ -90,7 +90,7 @@ quantile-regression-project/
 - [X] Registar que minimizar o erro quadrático conduz à estimativa da média condicional, enquanto minimizar a Pinball Loss conduz ao quantil condicional escolhido.
 - [X] Perceber que a Pinball Loss é assimétrica: subestimar e sobrestimar têm custos diferentes, consoante o quantil \(\tau\).
 - [X] Ler pelo menos a referência fundamental de Koenker e Bassett (1978).
-- [ ] Consultar Meinshausen (2006) para enquadrar métodos de quantis baseados em árvores/ensembles. Não confundir Quantile Regression Forests com o Gradient Boosting que será implementado.
+- [X] Consultar Meinshausen (2006) para enquadrar métodos de quantis baseados em árvores/ensembles. Não confundir Quantile Regression Forests com o Gradient Boosting que será implementado.
 
 ## 2.2. Fixar a matriz experimental
 - [X] Definir os quatro modelos a treinar em cada dataset:
@@ -172,7 +172,7 @@ A proposta seleciona três datasets tabulares com alvos contínuos.
 - [X] Aplicar ao conjunto de teste apenas a transformação já ajustada no treino.
 - [X] Evitar qualquer operação que utilize estatísticas do conjunto de teste durante o treino.
 - [X] Implementar o pré-processamento com `Pipeline`/`ColumnTransformer` quando adequado, para reduzir o risco de data leakage durante a validação cruzada.
-- [ ] Documentar que o Gradient Boosting baseado em árvores normalmente não necessita de normalização/standardização. Ainda assim, como a proposta especifica standard scaling, manter o procedimento no protocolo principal e, se houver tempo, testar sem scaling como experiência complementar. Não misturar os resultados dessa experiência com os resultados principais.
+- [X] Documentar que o Gradient Boosting baseado em árvores normalmente não necessita de normalização/standardização. Ainda assim, como a proposta especifica standard scaling, manter o procedimento no protocolo principal e, se houver tempo, testar sem scaling como experiência complementar. Não misturar os resultados dessa experiência com os resultados principais.
 
 ## 4.3. Validar o pipeline
 - [X] Confirmar que o número de amostras de treino e teste corresponde à divisão 80/20.
@@ -197,34 +197,34 @@ A proposta seleciona três datasets tabulares com alvos contínuos.
 - [X] Fixar `random_state` nos estimadores para reduzir variação entre execuções.
 
 ## 5.2. Definir os hiperparâmetros a testar
-- [ ] Escolher um espaço de pesquisa pequeno e justificável, adequado ao tempo disponível.
-- [ ] Considerar, pelo menos:
+- [X] Escolher um espaço de pesquisa pequeno e justificável, adequado ao tempo disponível.
+- [X] Considerar, pelo menos:
   - `n_estimators`: número de árvores.
   - `learning_rate`: contribuição de cada árvore.
   - `max_depth` ou `max_leaf_nodes`: complexidade das árvores.
   - `min_samples_leaf`: número mínimo de amostras por folha.
   - `subsample`: fração de amostras usada em cada etapa, se aplicável.
-- [ ] Registar os valores candidatos antes de executar a pesquisa.
-- [ ] Evitar um espaço de pesquisa excessivamente grande, sobretudo nos datasets pequenos.
+- [X] Registar os valores candidatos antes de executar a pesquisa.
+- [X] Evitar um espaço de pesquisa excessivamente grande, sobretudo nos datasets pequenos.
 
 ## 5.3. Implementar a validação cruzada e a afinação
-- [ ] Escolher um esquema de validação cruzada adequado à regressão, por exemplo `KFold` com embaralhamento e `random_state` fixo.
-- [ ] Definir o número de folds e utilizá-lo consistentemente.
-- [ ] Fazer a afinação exclusivamente com os dados de treino.
-- [ ] Escolher o critério de seleção de hiperparâmetros de forma coerente com cada objetivo:
-  - [ ] Para `squared_error`, utilizar um critério baseado no erro quadrático.
-  - [ ] Para cada modelo quantílico, utilizar a Pinball Loss do quantil correspondente.
-- [ ] Não selecionar os hiperparâmetros de um modelo quantílico com base apenas no MSE, pois isso não corresponde diretamente à função de perda que o modelo otimiza.
-- [ ] Garantir que o pré-processamento é ajustado dentro de cada fold, através de um pipeline, para evitar data leakage.
-- [ ] Guardar os melhores hiperparâmetros e os resultados da validação cruzada de cada modelo.
-- [ ] Se o tempo for limitado, reduzir o espaço de pesquisa, mas manter a separação entre treino, validação e teste.
+- [X] Escolher um esquema de validação cruzada adequado à regressão, por exemplo `KFold` com embaralhamento e `random_state` fixo.
+- [X] Definir o número de folds e utilizá-lo consistentemente.
+- [X] Fazer a afinação exclusivamente com os dados de treino.
+- [X] Escolher o critério de seleção de hiperparâmetros de forma coerente com cada objetivo:
+  - [X] Para `squared_error`, utilizar um critério baseado no erro quadrático.
+  - [X] Para cada modelo quantílico, utilizar a Pinball Loss do quantil correspondente.
+- [X] Não selecionar os hiperparâmetros de um modelo quantílico com base apenas no MSE, pois isso não corresponde diretamente à função de perda que o modelo otimiza.
+- [X] Garantir que o pré-processamento é ajustado dentro de cada fold, através de um pipeline, para evitar data leakage.
+- [X] Guardar os melhores hiperparâmetros e os resultados da validação cruzada de cada modelo.
+- [X] Se o tempo for limitado, reduzir o espaço de pesquisa, mas manter a separação entre treino, validação e teste.
 
 ## 5.4. Treinar os modelos finais
-- [ ] Para cada dataset, treinar os quatro modelos com os melhores hiperparâmetros obtidos.
-- [ ] Utilizar todo o conjunto de treino disponível para o ajuste final.
-- [ ] Gerar previsões para todas as amostras do conjunto de teste.
-- [ ] Guardar as previsões, os valores reais e a identificação do dataset/modelo.
-- [ ] Confirmar que cada modelo produziu exatamente uma previsão por amostra de teste.
+- [X] Para cada dataset, treinar os quatro modelos com os melhores hiperparâmetros obtidos.
+- [X] Utilizar todo o conjunto de treino disponível para o ajuste final.
+- [X] Gerar previsões para todas as amostras do conjunto de teste.
+- [X] Guardar as previsões, os valores reais e a identificação do dataset/modelo.
+- [X] Confirmar que cada modelo produziu exatamente uma previsão por amostra de teste.
 
 ---
 
@@ -236,7 +236,7 @@ Todas as métricas principais devem ser calculadas no conjunto de teste, que nã
 - [X] Implementar ou utilizar `mean_squared_error` e calcular a raiz quadrada.
 - [X] Aplicar a métrica às previsões do modelo MSE e às previsões do modelo quantílico \(\tau=0.5\).
 - [X] Registar a unidade original do alvo.
-- [ ] Interpretar o RMSE como uma métrica que penaliza mais fortemente erros absolutos elevados.
+- [X] Interpretar o RMSE como uma métrica que penaliza mais fortemente erros absolutos elevados.
 
 \[
 RMSE=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2}
@@ -246,7 +246,7 @@ RMSE=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2}
 - [X] Implementar ou utilizar `mean_absolute_error`.
 - [X] Calcular a métrica para o modelo MSE e para o modelo quantílico \(\tau=0.5\).
 - [X] Registar a unidade original do alvo.
-- [ ] Comparar RMSE e MAE para perceber se existem erros extremos com influência significativa.
+- [X] Comparar RMSE e MAE para perceber se existem erros extremos com influência significativa.
 
 \[
 MAE=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat y_i|
@@ -279,7 +279,7 @@ PICP=\frac{1}{n}\sum_{i=1}^{n}
 
 - [X] Apresentar o resultado em percentagem.
 - [X] Comparar o valor obtido com a cobertura nominal de **80%**.
-- [ ] Não interpretar uma cobertura próxima de 80% como prova suficiente de qualidade: um intervalo excessivamente largo também pode atingir cobertura elevada.
+- [X] Não interpretar uma cobertura próxima de 80% como prova suficiente de qualidade: um intervalo excessivamente largo também pode atingir cobertura elevada.
 
 ## 6.5. MPIW — Mean Prediction Interval Width
 - [X] Para cada amostra, calcular a largura do intervalo:
@@ -294,26 +294,26 @@ MPIW=\frac{1}{n}\sum_{i=1}^{n}
 \]
 
 - [X] Registar a unidade original do alvo.
-- [ ] Interpretar MPIW em conjunto com PICP: interessa obter intervalos estreitos sem perder a cobertura pretendida.
+- [X] Interpretar MPIW em conjunto com PICP: interessa obter intervalos estreitos sem perder a cobertura pretendida.
 - [X] Verificar se existem larguras negativas, o que pode indicar cruzamento dos quantis.
 
 ## 6.6. Tratar o cruzamento de quantis
 - [X] Verificar, para cada amostra, se \(\hat q_{0.1}(x_i)\leq\hat q_{0.9}(x_i)\).
 - [X] Contar e reportar os casos em que o quantil 0.1 excede o quantil 0.9.
 - [X] Não corrigir silenciosamente as previsões antes de calcular as métricas.
-- [ ] Se decidirem aplicar uma correção (por exemplo, ordenar os dois limites), definir essa regra antecipadamente, explicar no relatório e apresentar, idealmente, resultados antes e depois da correção.
-- [ ] Discutir o cruzamento como uma limitação possível da estimação independente dos quantis.
+- [X] Se decidirem aplicar uma correção (por exemplo, ordenar os dois limites), definir essa regra antecipadamente, explicar no relatório e apresentar, idealmente, resultados antes e depois da correção.
+- [X] Discutir o cruzamento como uma limitação possível da estimação independente dos quantis.
 
 ---
 
 # 7. Executar as experiências de forma sistemática
 
 ## 7.1. Executar o pipeline por dataset
-- [ ] Executar o pipeline completo para Concrete Compressive Strength.
-- [ ] Confirmar que os quatro modelos foram afinados e treinados.
-- [ ] Calcular e guardar todas as métricas.
-- [ ] Repetir o processo para Energy Efficiency, utilizando Heating Load.
-- [ ] Repetir o processo para California Housing.
+- [X] Executar o pipeline completo para Concrete Compressive Strength.
+- [X] Confirmar que os quatro modelos foram afinados e treinados.
+- [X] Calcular e guardar todas as métricas.
+- [X] Repetir o processo para Energy Efficiency, utilizando Heating Load.
+- [X] Repetir o processo para California Housing.
 - [X] Confirmar que as divisões treino/teste e os critérios de avaliação são consistentes entre modelos dentro de cada dataset.
 
 ## 7.2. Guardar resultados de forma estruturada
@@ -349,9 +349,9 @@ MPIW=\frac{1}{n}\sum_{i=1}^{n}
 - [X] Identificar explicitamente que MSE estima a média condicional e \(\tau=0.5\) estima a mediana condicional.
 
 ## 8.3. Comparação da Pinball Loss
-- [ ] Criar gráficos que comparem a Pinball Loss para os três quantis.
-- [ ] Identificar o quantil e o dataset em cada resultado.
-- [ ] Evitar comparar diretamente magnitudes de datasets com escalas de alvo muito diferentes sem explicar essa limitação.
+- [X] Criar gráficos que comparem a Pinball Loss para os três quantis.
+- [X] Identificar o quantil e o dataset em cada resultado.
+- [X] Evitar comparar diretamente magnitudes de datasets com escalas de alvo muito diferentes sem explicar essa limitação.
 
 ## 8.4. Visualizar intervalos de previsão
 - [X] Para cada dataset, selecionar um subconjunto representativo de observações de teste.
@@ -364,7 +364,7 @@ MPIW=\frac{1}{n}\sum_{i=1}^{n}
 ## 8.5. Visualizar cobertura e largura
 - [X] Criar um gráfico de PICP por dataset, com uma linha de referência em 80%.
 - [X] Criar um gráfico de MPIW por dataset.
-- [ ] Analisar PICP e MPIW em conjunto.
+- [X] Analisar PICP e MPIW em conjunto.
 - [ ] Se houver tempo, estudar a relação entre largura do intervalo e valor previsto, para perceber se a incerteza estimada varia com as features ou com a região do alvo.
 
 ---
@@ -372,40 +372,40 @@ MPIW=\frac{1}{n}\sum_{i=1}^{n}
 # 9. Analisar e discutir os resultados
 
 ## 9.1. Comparar MSE e mediana condicional
-- [ ] Comparar RMSE e MAE do modelo MSE com os do modelo \(\tau=0.5\).
-- [ ] Verificar se a mediana apresenta vantagens em datasets com assimetria ou valores extremos.
-- [ ] Evitar afirmar que a mediana é sempre melhor: a conclusão deve depender dos resultados medidos.
+- [X] Comparar RMSE e MAE do modelo MSE com os do modelo \(\tau=0.5\).
+- [X] Verificar se a mediana apresenta vantagens em datasets com assimetria ou valores extremos.
+- [X] Evitar afirmar que a mediana é sempre melhor: a conclusão deve depender dos resultados medidos.
 
 ## 9.2. Avaliar a calibração dos quantis
-- [ ] Para o quantil 0.1, verificar a fração de valores reais abaixo da previsão \(\hat q_{0.1}\).
-- [ ] Para o quantil 0.9, verificar a fração de valores reais abaixo da previsão \(\hat q_{0.9}\).
-- [ ] Comparar essas frações com os níveis nominais de 10% e 90%.
-- [ ] Utilizar esta análise como complemento à Pinball Loss e à cobertura do intervalo.
+- [X] Para o quantil 0.1, verificar a fração de valores reais abaixo da previsão \(\hat q_{0.1}\).
+- [X] Para o quantil 0.9, verificar a fração de valores reais abaixo da previsão \(\hat q_{0.9}\).
+- [X] Comparar essas frações com os níveis nominais de 10% e 90%.
+- [X] Utilizar esta análise como complemento à Pinball Loss e à cobertura do intervalo.
 
 ## 9.3. Avaliar os intervalos de 80%
-- [ ] Comparar PICP com 80%.
-- [ ] Comparar MPIW entre datasets.
-- [ ] Identificar se uma cobertura inferior a 80% indica intervalos demasiado estreitos ou falta de calibração.
-- [ ] Identificar se uma cobertura muito superior a 80% é acompanhada por intervalos desnecessariamente largos.
-- [ ] Discutir o compromisso entre cobertura e largura.
-- [ ] No California Housing, relacionar os resultados com o limite superior/censura do alvo.
+- [X] Comparar PICP com 80%.
+- [X] Comparar MPIW entre datasets.
+- [X] Identificar se uma cobertura inferior a 80% indica intervalos demasiado estreitos ou falta de calibração.
+- [X] Identificar se uma cobertura muito superior a 80% é acompanhada por intervalos desnecessariamente largos.
+- [X] Discutir o compromisso entre cobertura e largura.
+- [X] No California Housing, relacionar os resultados com o limite superior/censura do alvo.
 
 ## 9.4. Comparar os três datasets
-- [ ] Organizar os resultados numa tabela-resumo.
-- [ ] Relacionar diferenças de desempenho com:
-  - [ ] Dimensão do dataset.
-  - [ ] Distribuição e dispersão do alvo.
-  - [ ] Não linearidade das relações.
-  - [ ] Presença de valores extremos.
-  - [ ] Limitações específicas do dataset.
-- [ ] Distinguir observações suportadas pelos resultados de hipóteses explicativas.
-- [ ] Responder explicitamente à pergunta de investigação: em que condições a regressão quantílica oferece vantagens relativamente ao MSE?
+- [X] Organizar os resultados numa tabela-resumo.
+- [X] Relacionar diferenças de desempenho com:
+  - [X] Dimensão do dataset.
+  - [X] Distribuição e dispersão do alvo.
+  - [X] Não linearidade das relações.
+  - [X] Presença de valores extremos.
+  - [X] Limitações específicas do dataset.
+- [X] Distinguir observações suportadas pelos resultados de hipóteses explicativas.
+- [X] Responder explicitamente à pergunta de investigação: em que condições a regressão quantílica oferece vantagens relativamente ao MSE?
 
 ---
 
 # 10. Verificações de qualidade e reprodutibilidade
 
-- [ ] Confirmar que o conjunto de teste nunca foi usado na afinação dos modelos.
+- [X] Confirmar que o conjunto de teste nunca foi usado na afinação dos modelos.
 - [X] Confirmar que o scaler foi ajustado apenas com dados de treino em cada fold e no treino final.
 - [X] Confirmar que todos os modelos de um dataset usam a mesma divisão treino/teste.
 - [X] Confirmar que as métricas são calculadas sobre as mesmas observações.
@@ -472,13 +472,13 @@ MPIW=\frac{1}{n}\sum_{i=1}^{n}
 
 O projeto pode ser considerado concluído quando:
 
-- [ ] Os três datasets estão carregados e documentados.
-- [ ] Os quatro modelos foram treinados em cada dataset.
-- [ ] A afinação foi feita apenas com os dados de treino, através de validação cruzada.
-- [ ] As métricas RMSE, MAE, Pinball Loss, PICP e MPIW foram calculadas e verificadas.
-- [ ] O cruzamento dos quantis foi analisado.
-- [ ] Existem tabelas e visualizações que permitem comparar os resultados.
-- [ ] A análise responde à pergunta de investigação com base nos resultados.
+- [X] Os três datasets estão carregados e documentados.
+- [X] Os quatro modelos foram treinados em cada dataset.
+- [X] A afinação foi feita apenas com os dados de treino, através de validação cruzada.
+- [X] As métricas RMSE, MAE, Pinball Loss, PICP e MPIW foram calculadas e verificadas.
+- [X] O cruzamento dos quantis foi analisado.
+- [X] Existem tabelas e visualizações que permitem comparar os resultados.
+- [X] A análise responde à pergunta de investigação com base nos resultados.
 - [ ] O relatório e a apresentação estão completos.
 - [ ] Outra pessoa consegue reproduzir as experiências seguindo o `README.md`.
 

@@ -264,4 +264,96 @@ As principais conclusões de Koenker e Bassett (1978) são:
 
 1. Os quantis podem ser determinados através de um problema de minimização, utilizando uma função de perda assimétrica.
 2. Este princípio pode ser generalizado da estimação de quantis de uma amostra para modelos de regressão linear.
-3. A regress
+3. A regressão quantílica fornece uma descrição mais completa da distribuição condicional de \(Y\) dado \(X\), oferecendo maior robustez perante valores extremos e distribuições de erro não Gaussianas.
+4. O problema de estimação pode ser formulado e resolvido de forma exata através de programação linear, viabilizando a sua aplicação sistemática.
+
+---
+
+# Resumo — Meinshausen (2006): *Quantile Regression Forests*
+
+**Referência:** Nicolai Meinshausen (2006), *Quantile Regression Forests*, Journal of Machine Learning Research (JMLR), Vol. 7, pp. 983–999.
+
+Este artigo generaliza as florestas aleatórias (*Random Forests*) de Breiman (2001) para a estimação não paramétrica de quantis condicionais. Em vez de recorrer à minimização direta da Pinball Loss em modelos separados para cada quantil \(\tau\), o método aproveita a própria estrutura de partições da floresta para estimar **toda a distribuição condicional** \(F(y \mid X = x)\).
+
+A ideia central é direta:
+
+- Uma Random Forest clássica retém apenas a **média ponderada** das observações de treino que caem nas mesmas folhas que \(x\), descartando a informação sobre a dispersão e a forma da distribuição.
+- As **Quantile Regression Forests (QRF)** preservam **todas as observações** de treino associadas a cada folha, permitindo reconstruir a função de distribuição acumulada (FDA) condicional e extrair qualquer quantil \(\tau \in (0,1)\).
+
+## 1. O problema que o autor pretendia resolver
+
+No contexto de regressão não paramétrica de elevada dimensão, as Random Forests destacam-se pela precisão na previsão da média condicional \(\mathbb{E}[Y \mid X = x]\), pela robustez a relações não lineares e interações complexas, e pela baixa necessidade de pré-processamento.
+
+Contudo, resumir a distribuição condicional a um único valor médio apresenta limitações relevantes:
+
+- Não fornece informação sobre a incerteza da previsão nem sobre a amplitude de intervalos de previsão locais (heteroscedasticidade).
+- Pode ocultar assimetrias ou multimodalidade na distribuição de \(Y \mid X = x\).
+- Por outro lado, treinar modelos independentes para diferentes quantis (como acontece com `GradientBoostingRegressor` ou `QuantileRegressor`) pode gerar **cruzamento de quantis** (por exemplo, \(\hat{q}_{0.1}(x) > \hat{q}_{0.5}(x)\) ou \(\hat{q}_{0.5}(x) > \hat{q}_{0.9}(x)\)).
+
+A questão colocada por Meinshausen foi:
+
+*Como aproveitar a adaptatividade local e o desempenho empírico das Random Forests para estimar consistentemente quantis condicionais arbitrários e construir intervalos de previsão coerentes?*
+
+## 2. A ideia fundamental: pesos adaptativos das folhas e FDA condicional
+
+Considere-se um conjunto de treino \(\{(X_i, Y_i)\}_{i=1}^{n}\) e uma floresta de \(k\) árvores indexadas por parâmetros aleatórios \(\theta_1, \ldots, \theta_k\). Para um ponto de consulta \(x\), seja \(R_{\ell(x, \theta_t)}\) a folha (região retangular) onde \(x\) cai na árvore \(t\).
+
+Define-se o peso de cada observação de treino \(i\) na árvore \(t\) como:
+
+\[
+w_i(x, \theta_t) =
+\frac{\mathbb{1}_{\{X_i \in R_{\ell(x, \theta_t)}\}}}{\#\left\{j : X_j \in R_{\ell(x, \theta_t)}\right\}}
+\]
+
+Os pesos finais atribuídos pela floresta resultam da média sobre as \(k\) árvores:
+
+\[
+w_i(x) = \frac{1}{k} \sum_{t=1}^{k} w_i(x, \theta_t)
+\]
+
+Estes pesos são não negativos (\(w_i(x) \ge 0\)) e somam 1 (\(\sum_{i=1}^n w_i(x) = 1\)). Uma Random Forest clássica limita-se a calcular \(\hat{\mu}(x) = \sum_{i=1}^{n} w_i(x) Y_i\).
+
+A contribuição principal de Meinshausen (2006) consiste em utilizar os **mesmos pesos adaptativos** para estimar a função de distribuição acumulada condicional:
+
+\[
+\boxed{
+\hat{F}(y \mid X = x) = \sum_{i=1}^{n} w_i(x)\,\mathbb{1}_{\{Y_i \le y\}}
+}
+\]
+
+O quantil condicional de ordem \(\tau\) obtém-se por inversão generalizada desta FDA empírica ponderada:
+
+\[
+\boxed{
+\hat{Q}_\tau(x) = \inf\left\{ y \in \mathbb{R} : \hat{F}(y \mid X = x) \ge \tau \right\}
+}
+\]
+
+Assim, a previsão de \(\hat{q}_{0.1}(x)\), \(\hat{q}_{0.5}(x)\) e \(\hat{q}_{0.9}(x)\) decorre da mesma distribuição condicional estimada, sem necessitar de três otimizações separadas.
+
+## 3. Propriedades teóricas, vantagens e limitações
+
+**Consistência estatística:** sob condições regulares sobre o crescimento das árvores (fração mínima de observações por folha e diminuição da dimensão das folhas com \(n\)) e continuidade/monotonicidade da distribuição condicional, Meinshausen demonstra que \(\hat{F}(y \mid X = x)\) converge em probabilidade uniformemente para \(F(y \mid X = x)\), garantindo consistência dos estimadores de quantis \(\hat{Q}_\tau(x)\).
+
+**Principais vantagens:**
+
+- **Treino único para múltiplos quantis:** ajustada uma única floresta, é possível extrair simultaneamente qualquer conjunto de quantis \(\tau\) (ex.: 0.1, 0.5 e 0.9).
+- **Ausência estrutural de cruzamento:** como todos os quantis derivam da mesma FDA não decrescente \(\hat{F}(y \mid X = x)\), verifica-se sempre \(\hat{Q}_{\tau_1}(x) \le \hat{Q}_{\tau_2}(x)\) para \(\tau_1 < \tau_2\) (**0,0% de cruzamento**).
+- **Adaptatividade e não linearidade:** herda a capacidade das Random Forests para captar interações de ordem elevada e heteroscedasticidade local.
+
+**Principais limitações:**
+
+- **Divisões guiadas por variância (MSE):** na formulação original, as árvores continuam a ser construídas minimizando o erro quadrático médio nas folhas, não a Pinball Loss diretamente. Em regiões onde duas subpopulações têm a mesma média mas dispersões diferentes, as divisões podem ser subótimas para as caudas.
+- **Suporte restrito ao treino:** as estimativas pertencem sempre ao conjunto de valores \(Y_i\) observados no treino, não permitindo extrapolação para fora do intervalo observado.
+- **Custo computacional e de memória:** ao contrário da floresta clássica, é necessário mapear folhas para as observações de treino e acumular os pesos na inferência. Uma implementação densa ingénua (\(n_{\text{test}} \times n_{\text{train}}\)) torna-se dispendiosa para datasets maiores como o *California Housing*.
+- **Tendência conservadora em certos regimes:** dependendo da profundidade das árvores e do tamanho das folhas, a mistura de observações vizinhas pode produzir intervalos mais largos e sobre-cobertura (como observado no *California Housing*).
+
+## 4. Ligação à implementação neste projeto (`src/models.py`)
+
+No presente projeto, não confundimos *Quantile Regression Forests* com *Gradient Boosting* quantílico: tratamos as duas abordagens como famílias distintas e comparáveis. A nossa implementação de referência encontra-se na classe `QuantileRandomForestRegressor` em `src/models.py` (integrada na família `qrf`, em paralelo com `RandomForestRegressor` para `squared_error`):
+
+1. **Ordenação prévia do alvo no treino (`fit`):** as amostras de treino são ordenadas por ordem crescente de `y` (com `mergesort`) antes do ajuste de `RandomForestRegressor(criterion="squared_error")`, garantindo que as colunas da matriz de pesos coincidem exatamente com a ordem necessária para calcular a FDA acumulada.
+2. **Matriz esparsa CSR de pesos por folha (`_leaf_weights_`):** em vez de armazenar os pesos de todas as combinações de pares de treino, cada folha recebe uma linha esparsa em `scipy.sparse.csr_matrix` com entradas \(1 / (k \cdot \#\{\text{amostras na folha}\})\), usando um vetor de mapeamento por árvore (`_leaf_lookup_`). Esta representação reduz drasticamente o consumo de memória e acelera a inferência.
+3. **Inferência simultânea em blocos (`predict_quantiles`):** as previsões de teste são processadas em blocos (`chunk_size=256`). Para cada bloco, calcula-se o produto matricial esparso `q_chunk @ leaf_weights`, obtém-se a FDA acumulada com `np.cumsum` e invertem-se os quantis \(\tau \in \{0.1, 0.5, 0.9\}\) via `np.searchsorted(..., side="left")`.
+4. **Afinação coerente e eficiente (`src/tuning.py`):** a função `_tune_qrf_quantiles` treina uma única QRF por fold e por combinação de hiperparâmetros, prevê os três quantis em simultâneo e seleciona os melhores hiperparâmetros minimizando a Pinball Loss média em validação cruzada (5 folds).
+5. **Resultados empíricos observados:** confirmando a propriedade teórica da FDA partilhada, a QRF registou **0,00% de cruzamento de quantis** nos três datasets (contrastando com 12,99%–18,18% no `GBR`/`HistGBR` em *Concrete* e *Energy*). Em *Concrete Strength*, obteve a melhor Pinball Loss em \(\tau = 0.1\) (0,8159 MPa) e cobertura próxima do nominal (`PICP = 82,5%`, `MPIW = 13,27 MPa`). Em *Energy Efficiency*, alcançou a melhor perda em \(\tau = 0.9\) (0,0692 kWh/m²), mas com sub-cobertura (`PICP = 68,2%`, `MPIW = 0,81 kWh/m²`). Em *California Housing*, apresentou sobre-cobertura (`PICP = 87,8%`, `MPIW = 1,20 × $100k`) e uma Pinball Loss média muito competitiva (0,1015), atrás apenas do `HistGradientBoosting` (0,0988).
