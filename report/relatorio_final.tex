@@ -22,6 +22,7 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{tabularx}
+\usepackage{float}
 \usepackage{caption}
 \usepackage[colorlinks=true, linkcolor=blue!60!black, citecolor=blue!60!black, urlcolor=blue!60!black]{hyperref}
 
@@ -34,31 +35,31 @@
 \captionsetup{
 	font=footnotesize,
 	labelfont=bf,
-	skip=3pt
+	skip=2.5pt
 }
 
 % Títulos de secção compactos e claros
 \makeatletter
-\renewcommand\section{\@startsection{section}{1}{\z@}{-1.8ex \@plus -.4ex \@minus -.2ex}{0.7ex \@plus .2ex}{\normalfont\large\bfseries}}
-\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.3ex \@plus -.3ex \@minus -.1ex}{0.4ex \@plus .1ex}{\normalfont\normalsize\bfseries}}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-1.7ex \@plus -.4ex \@minus -.2ex}{0.6ex \@plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.2ex \@plus -.3ex \@minus -.1ex}{0.4ex \@plus .1ex}{\normalfont\normalsize\bfseries}}
 \makeatother
 
-% Floats flexíveis sem grandes espaços em branco
-\renewcommand{\topfraction}{0.92}
-\renewcommand{\bottomfraction}{0.85}
-\renewcommand{\textfraction}{0.08}
+% Parâmetros de floats para o anexo de figuras
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.90}
+\renewcommand{\textfraction}{0.05}
 \renewcommand{\floatpagefraction}{0.80}
-\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\dbltopfraction}{0.95}
 \renewcommand{\dblfloatpagefraction}{0.80}
 \setcounter{topnumber}{4}
-\setcounter{bottomnumber}{3}
-\setcounter{totalnumber}{6}
-\setcounter{dbltopnumber}{3}
-\setlength{\floatsep}{6pt plus 1pt minus 1pt}
-\setlength{\textfloatsep}{7pt plus 1pt minus 1pt}
-\setlength{\intextsep}{6pt plus 1pt minus 1pt}
-\setlength{\dblfloatsep}{6pt plus 1pt minus 1pt}
-\setlength{\dbltextfloatsep}{7pt plus 1pt minus 1pt}
+\setcounter{bottomnumber}{4}
+\setcounter{totalnumber}{8}
+\setcounter{dbltopnumber}{4}
+\setlength{\floatsep}{5pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{6pt plus 1pt minus 1pt}
+\setlength{\intextsep}{5pt plus 1pt minus 1pt}
+\setlength{\dblfloatsep}{5pt plus 1pt minus 1pt}
+\setlength{\dbltextfloatsep}{6pt plus 1pt minus 1pt}
 
 % Sem título duplicado nas Referências com babel[portuguese]
 \addto\captionsportuguese{\renewcommand{\refname}{}}
@@ -102,18 +103,11 @@ A regressão quantílica substitui o MSE pela \textit{Pinball Loss}, parametriza
 
 \textbf{Pergunta de investigação:} \textit{Em que condições a regressão quantílica oferece vantagens relativamente ao MSE, tanto na precisão pontual (mediana vs.\ média) como na quantificação da incerteza preditiva?}
 
-Confrontam-se ambos os paradigmas segundo precisão pontual (RMSE, MAE), perda própria (\textit{Pinball Loss}), qualidade dos intervalos (cobertura PICP face a 80\% e largura média MPIW) e consistência estrutural (cruzamento de quantis), alargando o \textit{baseline} original a quatro famílias distintas (\code{linear}, \code{gbr}, \code{hgb} e \code{qrf} \cite{meinshausen2006}), complementadas por diagnósticos de caudas, censura, duplicados e ablação de escalonamento.
+Confrontam-se ambos os paradigmas segundo precisão pontual (RMSE, MAE), perda própria (\textit{Pinball Loss}), qualidade dos intervalos (cobertura PICP face a 80\% e largura média MPIW) e consistência estrutural (cruzamento de quantis), alargando o \textit{baseline} original a quatro famílias distintas (\code{linear}, \code{gbr}, \code{hgb} e \code{qrf} \cite{meinshausen2006}), complementadas por diagnósticos de caudas, censura, duplicados e ablação de escalonamento. Todas as tabelas encontram-se integradas junto à respetiva referência; as figuras encontram-se reunidas no \textbf{Anexo A (Figuras)} para melhor legibilidade e comparação visual.
 
 \section{Conhecimento prévio}
 
 A função de perda define diretamente o funcional da distribuição condicional $F_{Y\mid X}(y\mid x)$ que o modelo estima (Figura~\ref{fig:loss}).
-
-\begin{figure}[!htbp]
-	\centering
-	\includegraphics[width=0.92\columnwidth]{assets/loss_functions_mse_vs_pinball.png}
-	\caption{Perda quadrática (MSE) vs.\ \textit{Pinball Loss} para $\tau\in\{0{,}1,\,0{,}5,\,0{,}9\}$.}
-	\label{fig:loss}
-\end{figure}
 
 \subsection{MSE vs.\ \textit{Pinball Loss}}
 
@@ -140,7 +134,7 @@ Meinshausen \cite{meinshausen2006} estendeu as florestas aleatórias de Breiman 
 \end{equation}
 A FDA empírica ponderada $\hat{F}(y\mid X=x)=\sum_i w_i(x)\mathbf{1}_{\{Y_i\le y\}}$ permite extrair qualquer quantil via $\hat{Q}_\tau(x)=\inf\{y:\hat{F}(y\mid X=x)\ge\tau\}$. A Tabela~\ref{tab:gbr_vs_qrf} contrasta QRF com \textit{boosting} quantílico \cite{friedman2001}.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 	\centering
 	\caption{Diferenças estruturais entre \textit{boosting} quantílico e QRF \cite{meinshausen2006}.}
 	\label{tab:gbr_vs_qrf}
@@ -167,7 +161,7 @@ Avaliaram-se três datasets tabulares com 8 \textit{features} numéricas e zero 
 (2) \textit{Energy Efficiency} (UCI 242 \cite{tsanas2012}): apenas \code{Y1} (\textit{Heating Load}, kWh/m\textsuperscript{2}; \code{Y2} excluído);
 (3) \textit{California Housing} (\code{scikit-learn} \cite{pace1997}): \code{MedHouseVal} (\$100k), com \textbf{censura à direita} em \code{5.0} (992/20\,640 = 4,81\% total; 184/4\,128 = 4,46\% no teste, sendo 179 em \code{5.00001}). Métricas absolutas não são comparáveis entre datasets devido às escalas distintas; apenas PICP, desvios em pp, cruzamento e variações relativas o são.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 	\centering
 	\caption{Resumo descritivo dos datasets (\code{dataset\_summary.csv}).}
 	\label{tab:data}
@@ -185,13 +179,6 @@ Avaliaram-se três datasets tabulares com 8 \textit{features} numéricas e zero 
 	\par{\scriptsize\textit{Assimetria:} \textit{Concrete} $+0{,}42$; \textit{Energy} $+0{,}36$ (bimodal); \textit{California} $+0{,}98$ (censura em 5,0).}
 \end{table}
 
-\begin{figure*}[!t]
-	\centering
-	\includegraphics[width=0.92\textwidth]{../results/figures/target_distributions.png}
-	\caption{Distribuições das variáveis-alvo (histogramas e KDE) nos três datasets, destacando média, mediana e teto de censura (\code{5.0}) em \textit{California Housing}.}
-	\label{fig:targets}
-\end{figure*}
-
 \subsection{Protocolo Experimental, Modelos e Afinação}
 
 Adotou-se divisão fixa \textbf{80\% treino / 20\% teste} (\code{random\_state=42}, índices persistidos em JSON): 824/206 (\textit{Concrete}), 614/154 (\textit{Energy}) e 16\,512/4\,128 (\textit{California}), com \code{StandardScaler} ajustado exclusivamente no treino dentro de \code{Pipeline}.
@@ -206,7 +193,7 @@ Além do \textit{baseline} \code{GBR} sem afinação (\code{n\_estimators=100}, 
 
 A afinação (\code{KFold}, 5 \textit{folds}, treino apenas, perda nativa; total 723,29\,s) cobriu: \code{linear} (\code{alpha} $\in\{0\text{--}10\}$ MSE / $\{0\text{--}0{,}1\}$ QR); \code{gbr} (\code{n}$\in\{100,250\}$, \code{lr}$\in\{0{,}05,0{,}1\}$, \code{depth}$\in\{3,5\}$, \code{leaf}$\in\{1,5,15\}$); \code{hgb} (\code{iter}$\in\{100,250\}$, \code{lr}$\in\{0{,}05,0{,}1\}$, \code{nodes}$\in\{15,31\}$, \code{leaf}$\in\{5,15,30\}$); e \code{qrf} (\code{depth}$\in\{\text{None},10,20\}$, \code{leaf}$\in\{1,3,10\}$, \code{feat}$\in\{1{,}0,0{,}6\}$). Os hiperparâmetros selecionados constam na Tabela~\ref{tab:best_params}; em quase todos os \code{gbr}/\code{hgb}, a CV escolheu o limite de 250 iterações.
 
-\begin{table*}[!t]
+\begin{table*}[!htbp]
 	\centering
 	\caption{Melhores hiperparâmetros selecionados por validação cruzada (\code{KFold}, 5 \textit{folds}, perda nativa) e tempo total de afinação (\code{tuned\_metrics.csv}).}
 	\label{tab:best_params}
@@ -245,7 +232,7 @@ Medem-se \textbf{RMSE}, \textbf{MAE}, \textbf{\textit{Pinball Loss}} ($L_{0,1}$,
 
 No \textit{baseline} (Tabela~\ref{tab:baseline}), o MSE vence $q_{0,5}$ em RMSE e MAE nos três datasets, mas a otimização quantílica reduz a \textit{Pinball Loss} nas caudas em todos os casos, com PICP próximo de 80\% em \textit{Energy} (78,57\%) e \textit{California} (76,84\%), e sub-cobertura em \textit{Concrete} (67,48\%).
 
-\begin{table}[!htbp]
+\begin{table}[H]
 	\centering
 	\caption{Desempenho do \textit{baseline} \code{GBR} sem afinação (\code{baseline\_metrics.csv}).}
 	\label{tab:baseline}
@@ -268,7 +255,7 @@ No \textit{baseline} (Tabela~\ref{tab:baseline}), o MSE vence $q_{0,5}$ em RMSE 
 
 A Tabela~\ref{tab:point} e a Figura~\ref{fig:point} mostram que a afinação reduziu significativamente o erro face ao \textit{baseline} (ex.: \code{GBR} \code{mse\_rmse} $-$1,008\,MPa em \textit{Concrete}) e que as famílias não lineares superam largamente a linear (em \textit{Energy}, \code{HistGBR} reduz o RMSE em 88,35\% vs.\ \code{Ridge}). O MSE venceu em RMSE em \textbf{10/12} casos (exceções: \code{HistGBR} e \code{RF/QRF} em \textit{Concrete}); a mediana venceu em MAE em \textbf{5/12} casos.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 	\centering
 	\caption{Precisão pontual dos modelos afinados (\code{tuned\_metrics.csv}). Negrito = melhor por dataset.}
 	\label{tab:point}
@@ -297,16 +284,9 @@ A Tabela~\ref{tab:point} e a Figura~\ref{fig:point} mostram que a afinação red
 	\end{tabular}
 \end{table}
 
-\begin{figure*}[!t]
-	\centering
-	\includegraphics[width=0.92\textwidth]{../results/figures/model_comparison_point_errors.png}
-	\caption{RMSE e MAE no conjunto de teste entre MSE (média) e $\tau=0{,}5$ (mediana) nas quatro famílias afinadas (tracejado: \textit{baseline} \code{GBR}).}
-	\label{fig:point}
-\end{figure*}
-
 Na \textit{Pinball Loss} (Tabela~\ref{tab:pinball} e Figura~\ref{fig:pinball}), treinar para $\tau=0{,}1$ e $0{,}9$ reduziu a perda própria em \textbf{12/12} combinações: 13,57\%--65,98\% em $L_{0,1}$ e 36,73\%--70,35\% em $L_{0,9}$. O \code{HistGBR} lidera a média em \textit{Concrete} e \textit{California}, e o \code{GBR} em \textit{Energy}; a \code{QRF} obtém a melhor perda individual em \textit{Concrete} $\tau=0{,}1$ (0,816) e \textit{Energy} $\tau=0{,}9$ (0,069).
 
-\begin{table}[!htbp]
+\begin{table}[H]
 	\centering
 	\caption{\textit{Pinball Loss} bruta das quatro famílias afinadas (\code{tuned\_metrics.csv}).}
 	\label{tab:pinball}
@@ -335,18 +315,11 @@ Na \textit{Pinball Loss} (Tabela~\ref{tab:pinball} e Figura~\ref{fig:pinball}), 
 	\end{tabular}
 \end{table}
 
-\begin{figure*}[!t]
-	\centering
-	\includegraphics[width=0.90\textwidth]{../results/figures/pinball_loss_comparison.png}
-	\caption{\textit{Pinball Loss} em $\tau\in\{0{,}1,\,0{,}5,\,0{,}9\}$ nas quatro famílias afinadas (losango: melhor modelo MSE afinado, \code{HistGBR}).}
-	\label{fig:pinball}
-\end{figure*}
-
 \subsection{Intervalos de Previsão de 80\% (PICP, MPIW e Cruzamento)}
 
-A Tabela~\ref{tab:intervals} e a Figura~\ref{fig:intervals} evidenciam o compromisso central do estudo: \code{HistGBR} e \code{GBR} minimizam a \textit{Pinball Loss}, mas exibem forte sub-cobertura (54,55\%--74,20\%) e cruzamento até 18,18\%. A família linear aproxima-se dos 80\% (77,27\%--81,07\%) à custa de intervalos muito largos. A \code{QRF} garante \textbf{0,00\%} de cruzamento nos três datasets e o melhor compromisso em \textit{Concrete} (82,52\%, MPIW 13,27\,MPa).
+A Tabela~\ref{tab:intervals} e as Figuras~\ref{fig:intervals} e~\ref{fig:best_pi} evidenciam o compromisso central do estudo: \code{HistGBR} e \code{GBR} minimizam a \textit{Pinball Loss}, mas exibem forte sub-cobertura (54,55\%--74,20\%) e cruzamento até 18,18\%. A família linear aproxima-se dos 80\% (77,27\%--81,07\%) à custa de intervalos muito largos. A \code{QRF} garante \textbf{0,00\%} de cruzamento nos três datasets e o melhor compromisso em \textit{Concrete} (82,52\%, MPIW 13,27\,MPa).
 
-\begin{table}[!htbp]
+\begin{table}[H]
 	\centering
 	\caption{Intervalos centrais de 80\% e cruzamento bruto (\code{tuned\_metrics.csv}).}
 	\label{tab:intervals}
@@ -375,37 +348,13 @@ A Tabela~\ref{tab:intervals} e a Figura~\ref{fig:intervals} evidenciam o comprom
 	\end{tabular}
 \end{table}
 
-\begin{figure*}[!t]
-	\centering
-	\includegraphics[width=0.90\textwidth]{../results/figures/model_comparison_intervals.png}
-	\caption{Cobertura (PICP, alvo nominal 80\% a tracejado) e largura média (MPIW) dos intervalos de previsão nas quatro famílias afinadas.}
-	\label{fig:intervals}
-\end{figure*}
-
-A Figura~\ref{fig:best_pi} ilustra visualmente os intervalos de 80\% produzidos pelo melhor modelo segundo \code{mean\_quantile\_pinball} em cada dataset (60 amostras aleatórias de teste, \code{random\_state=42}, ordenadas por $y_{\text{real}}$). Destaca-se a estreiteza excessiva das bandas em \textit{Concrete} e \textit{Energy}, bem como a heteroscedasticidade e falha sistemática junto ao teto \code{5.0} em \textit{California Housing}.
-
-\begin{figure*}[!t]
-	\centering
-	\begin{minipage}[t]{0.49\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{../results/figures/prediction_intervals_best_concrete.png}
-	\end{minipage}\hfill
-	\begin{minipage}[t]{0.49\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{../results/figures/prediction_intervals_best_energy.png}
-	\end{minipage}\\[3pt]
-	\includegraphics[width=0.58\textwidth]{../results/figures/prediction_intervals_best_california.png}
-	\caption{Intervalos de previsão de 80\% (60 amostras aleatórias de teste) para o melhor modelo em \textit{Pinball Loss} média: \textit{Concrete} (\code{HistGBR}, topo esq.), \textit{Energy} (\code{GBR}, topo dir.) e \textit{California} (\code{HistGBR}, base, com linha tracejada em \code{5.0}).}
-	\label{fig:best_pi}
-\end{figure*}
-
 \section{Discussão de resultados}
 
 \subsection{Calibração das Caudas e Cruzamento \textit{Post-Hoc}}
 
-A análise separada das caudas (Tabela~\ref{tab:tail} e Figura~\ref{fig:tail}) mostra que no \code{GBR}/\code{HistGBR} afinados \textbf{ambas} as caudas falham muito acima de 10\% (inferior 13,57\%--25,97\%; superior 12,43\%--19,48\%). Tal é consistente com \textbf{sobreajuste nas caudas}: como a CV escolheu invariavelmente 250 iterações, os intervalos comprimem-se em direção à mediana, especialmente nos datasets pequenos. Na \code{QRF}, surgem empates exatos $y=\hat{q}_{0,1}$ devido ao suporte discreto (ex.: $\mathbb{P}(y\le\hat{q}_{0,1})=8{,}25\%$ vs.\ $\mathbb{P}(y<\hat{q}_{0,1})=4{,}37\%$ em \textit{Concrete}), sobre-cobertura em \textit{California} (87,79\%) e intervalos estreitos em \textit{Energy} (68,18\%).
+A análise separada das caudas (Tabela~\ref{tab:tail} e Figuras~\ref{fig:tail} e~\ref{fig:crossing}) mostra que no \code{GBR}/\code{HistGBR} afinados \textbf{ambas} as caudas falham muito acima de 10\% (inferior 13,57\%--25,97\%; superior 12,43\%--19,48\%). Tal é consistente com \textbf{sobreajuste nas caudas}: como a CV escolheu invariavelmente 250 iterações, os intervalos comprimem-se em direção à mediana, especialmente nos datasets pequenos. Na \code{QRF}, surgem empates exatos $y=\hat{q}_{0,1}$ devido ao suporte discreto (ex.: $\mathbb{P}(y\le\hat{q}_{0,1})=8{,}25\%$ vs.\ $\mathbb{P}(y<\hat{q}_{0,1})=4{,}37\%$ em \textit{Concrete}), sobre-cobertura em \textit{California} (87,79\%) e intervalos estreitos em \textit{Energy} (68,18\%).
 
-\begin{table}[!htbp]
+\begin{table}[H]
 	\centering
 	\caption{Calibração das caudas e efeito da ordenação \textit{post-hoc} (\code{tail\_calibration.csv}, \code{crossing\_comparison.csv}).}
 	\label{tab:tail}
@@ -434,27 +383,13 @@ A análise separada das caudas (Tabela~\ref{tab:tail} e Figura~\ref{fig:tail}) m
 	\end{tabular}
 \end{table}
 
-\begin{figure*}[!t]
-	\centering
-	\includegraphics[width=0.90\textwidth]{../results/figures/tail_calibration.png}
-	\caption{Calibração separada das caudas: desvio assinado face ao nominal (topo) e taxas de falha inferior e superior face a 10\% (base).}
-	\label{fig:tail}
-\end{figure*}
-
 A ordenação \textit{post-hoc} eliminou 100\% dos cruzamentos e, em todos os casos afetados, aumentou simultaneamente o PICP (+0,70 a +3,25\,pp) e reduziu a \textit{Pinball Loss} média (até $-$0,0383\,MPa), confirmando os resultados teóricos de rearranjo monótono \cite{chernozhukov2010}, sem contudo eliminar a sub-cobertura estrutural do \textit{boosting}.
-
-\begin{figure*}[!t]
-	\centering
-	\includegraphics[width=0.88\textwidth]{../results/figures/crossing_before_after_sorting.png}
-	\caption{Taxa bruta de cruzamento de quantis (topo) e PICP 80\% antes e depois da ordenação \textit{post-hoc} (base).}
-	\label{fig:crossing}
-\end{figure*}
 
 \subsection{Censura Superior em \textit{California Housing}}
 
 Nas 184 observações de teste censuradas ($y\ge 5{,}0$, 4,46\%; Tabela~\ref{tab:cens} e Figura~\ref{fig:cens}), o PICP bruto cai drasticamente para \textbf{26,09\%} (\code{GBR}) e \textbf{20,11\%} (\code{HistGBR}), o cruzamento sobe para 18,48\% e 16,30\%, e $L_{0,9}$ quase triplica (2,90$\times$ e 2,86$\times$). Uma verificação direta às previsões revela que 68/116 (\code{GBR}) e 72/109 (\code{HistGBR}) casos com $\hat{q}_{0,9}\ge 5{,}0$ caem em $[5{,}0;\,5{,}00001)$, falhando a cobertura exata de \code{5.00001}. A \code{QRF} mantém \textbf{83,15\%} de cobertura (153/184 com $\hat{q}_{0,9}=5{,}00001$ exato) e 0,00\% de cruzamento, com o menor aumento em $L_{0,9}$ (1,41$\times$).
 
-\begin{table}[!htbp]
+\begin{table}[H]
 	\centering
 	\caption{Não censuradas ($n=3\,944$) vs.\ censuradas ($n=184$) em \textit{California Housing}.}
 	\label{tab:cens}
@@ -477,18 +412,11 @@ Nas 184 observações de teste censuradas ($y\ge 5{,}0$, 4,46\%; Tabela~\ref{tab
 	\end{tabular}
 \end{table}
 
-\begin{figure*}[!t]
-	\centering
-	\includegraphics[width=0.90\textwidth]{../results/figures/california_censoring_impact.png}
-	\caption{Impacto da censura superior em \textit{California Housing}: não censuradas ($y<5{,}0$, $n=3\,944$) vs.\ censuradas ($y\ge 5{,}0$, $n=184$).}
-	\label{fig:cens}
-\end{figure*}
-
 \subsection{Duplicados, Ablação de Escalonamento e Limitações}
 
 Em \textit{Concrete Strength}, apenas 4 dos 11 grupos duplicados ficaram divididos entre treino e teste (6 linhas de teste, 2,91\%; Tabela~\ref{tab:dup}). \textbf{Resultados observados:} excluindo-as (\code{unseen\_test}), a mudança agregada é mínima ($|\Delta\text{q50\_rmse}|\le 0{,}056$\,MPa; $|\Delta\text{Pinb.}|\le 0{,}021$\,MPa; $|\Delta\text{PICP}|\le 0{,}52$\,pp). Todavia, o \code{mse\_rmse} baixa 0,10--0,14\,MPa em todas as famílias porque duas linhas ($y=55{,}90$\,MPa) partilham \textit{features} com uma amostra de treino discrepante (22,90\,MPa), desviando a média do \code{HistGBR} para 43,91\,MPa (erro $-$11,99) enquanto a mediana fica em 53,50\,MPa (erro $-$2,40) --- evidência prática da robustez da mediana perante ruído de rótulo.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 	\centering
 	\caption{Impacto da exclusão das 6 linhas duplicadas em \textit{Concrete} (\code{concrete\_duplicates\_impact.csv}).}
 	\label{tab:dup}
@@ -513,7 +441,7 @@ Em \textit{Concrete Strength}, apenas 4 dos 11 grupos duplicados ficaram dividid
 
 A Tabela~\ref{tab:scaler} apresenta a ablação de \code{StandardScaler} nas árvores (\code{scaler\_ablation.csv}), com os mesmos hiperparâmetros ótimos. O \code{HistGBR} é exatamente invariante em \textit{Energy} e \textit{California} (0,000000 em todas as métricas); em todos os 9 casos, $|\Delta\text{MSE RMSE}|\le 0{,}0078$, $|\Delta\text{Pinb.}|\le 0{,}0031$ e $|\Delta\text{PICP}|\le 1{,}30$\,pp. As variações residuais em \code{GBR}/\code{QRF} decorrem apenas de desempates de vírgula flutuante nos limiares das árvores.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 	\centering
 	\caption{Ablação de \code{StandardScaler} nas árvores ($\Delta = \text{Sem} - \text{Com}$).}
 	\label{tab:scaler}
@@ -547,17 +475,6 @@ A Tabela~\ref{tab:scaler} apresenta a ablação de \code{StandardScaler} nas ár
 	\item \textbf{Recomendações e futuro:} avaliar intervalos sempre por PICP, MPIW, calibração por cauda e cruzamento (nunca só \textit{Pinball Loss}); aplicar ordenação \textit{post-hoc} a modelos independentes; e explorar \textit{Conformalized Quantile Regression} \cite{romano2019} e modelos quantílicos censurados.
 \end{enumerate}
 
-\section{CRediT Author Statement}
-
-\noindent{\scriptsize\setlength{\tabcolsep}{1pt}%
-\begin{tabularx}{\columnwidth}{@{}X r@{}}
-	\textbf{António Fernandes:} Conceptualization, Writing -- original draft & 33,3\% \\
-	\textbf{José Marinho:} Software, Methodology, Investigation, Visualization & 33,4\% \\
-	\textbf{Santiago Marques:} Data curation, Validation, Writing -- review \& editing & 33,3\% \\
-\end{tabularx}}
-\vspace{2pt}
-{\scriptsize\textit{(Soma: 100\%. Rascunho de consenso equitativo --- ajustar funções/percentagens ou incluir avaliações individuais se não houver consenso.)}}
-
 \section{Referências}
 
 \vspace{-1.6em}
@@ -580,5 +497,100 @@ A Tabela~\ref{tab:scaler} apresenta a ablação de \code{StandardScaler} nas ár
 	\bibitem{waskom2021} Waskom, M. L. (2021). Seaborn: statistical data visualization. \textit{JOSS}, 6(60), 3021.
 	\bibitem{yeh1998} Yeh, I.-C. (1998). Modeling of strength of high-performance concrete. \textit{Cement and Concrete Research}, 28(12), 1797--1808.
 \end{thebibliography}
+
+\section{CRediT Author Statement}
+
+\noindent{\scriptsize\setlength{\tabcolsep}{1pt}%
+\begin{tabularx}{\columnwidth}{@{}X r@{}}
+	\textbf{António Fernandes:} Conceptualization, Writing -- original draft & 33,3\% \\
+	\textbf{José Marinho:} Software, Methodology, Investigation, Visualization & 33,4\% \\
+	\textbf{Santiago Marques:} Data curation, Validation, Writing -- review \& editing & 33,3\% \\
+\end{tabularx}}
+\vspace{2pt}
+{\scriptsize\textit{(Soma: 100\%. Rascunho de consenso equitativo --- ajustar funções/percentagens ou incluir avaliações individuais se não houver consenso.)}}
+
+% ====================================================================
+% ANEXO A: FIGURAS (agrupadas no fim para maior legibilidade)
+% ====================================================================
+\clearpage
+\onecolumn
+\section*{Anexo A --- Figuras}
+\addcontentsline{toc}{section}{Anexo A --- Figuras}
+\vspace{-4pt}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.58\textwidth]{assets/loss_functions_mse_vs_pinball.png}
+	\caption{Perda quadrática (MSE) vs.\ \textit{Pinball Loss} para $\tau\in\{0{,}1,\,0{,}5,\,0{,}9\}$ em função do resíduo $y - \hat{y}$.}
+	\label{fig:loss}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.92\textwidth]{../results/figures/target_distributions.png}
+	\caption{Distribuições das variáveis-alvo (histogramas e KDE) nos três datasets, destacando média, mediana e teto de censura (\code{5.0}) em \textit{California Housing}.}
+	\label{fig:targets}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.92\textwidth]{../results/figures/model_comparison_point_errors.png}
+	\caption{RMSE e MAE no conjunto de teste entre MSE (média) e $\tau=0{,}5$ (mediana) nas quatro famílias afinadas (tracejado: \textit{baseline} \code{GBR}).}
+	\label{fig:point}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.90\textwidth]{../results/figures/pinball_loss_comparison.png}
+	\caption{\textit{Pinball Loss} em $\tau\in\{0{,}1,\,0{,}5,\,0{,}9\}$ nas quatro famílias afinadas (losango: melhor modelo MSE afinado, \code{HistGBR}).}
+	\label{fig:pinball}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.90\textwidth]{../results/figures/model_comparison_intervals.png}
+	\caption{Cobertura (PICP, alvo nominal 80\% a tracejado) e largura média (MPIW) dos intervalos de previsão nas quatro famílias afinadas.}
+	\label{fig:intervals}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\begin{minipage}[t]{0.49\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{../results/figures/prediction_intervals_best_concrete.png}
+	\end{minipage}\hfill
+	\begin{minipage}[t]{0.49\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{../results/figures/prediction_intervals_best_energy.png}
+	\end{minipage}\\[3pt]
+	\includegraphics[width=0.60\textwidth]{../results/figures/prediction_intervals_best_california.png}
+	\caption{Intervalos de previsão de 80\% (60 amostras aleatórias de teste) para o melhor modelo em \textit{Pinball Loss} média: \textit{Concrete} (\code{HistGBR}, topo esq.), \textit{Energy} (\code{GBR}, topo dir.) e \textit{California} (\code{HistGBR}, base, com linha tracejada em \code{5.0}).}
+	\label{fig:best_pi}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[height=0.295\textheight,width=0.92\textwidth,keepaspectratio]{../results/figures/tail_calibration.png}
+	\caption{Calibração separada das caudas: desvio assinado face ao nominal (topo) e taxas de falha inferior e superior face a 10\% (base).}
+	\label{fig:tail}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[height=0.295\textheight,width=0.92\textwidth,keepaspectratio]{../results/figures/crossing_before_after_sorting.png}
+	\caption{Taxa bruta de cruzamento de quantis (topo) e PICP 80\% antes e depois da ordenação \textit{post-hoc} (base).}
+	\label{fig:crossing}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[height=0.295\textheight,width=0.92\textwidth,keepaspectratio]{../results/figures/california_censoring_impact.png}
+	\caption{Impacto da censura superior em \textit{California Housing}: não censuradas ($y<5{,}0$, $n=3\,944$) vs.\ censuradas ($y\ge 5{,}0$, $n=184$).}
+	\label{fig:cens}
+\end{figure}
 
 \end{document}
