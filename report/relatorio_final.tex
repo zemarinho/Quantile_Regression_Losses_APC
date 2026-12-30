@@ -258,7 +258,7 @@ A Tabela~\ref{tab:point} e a Figura~\ref{fig:point} mostram que a afinação red
 
 \begin{table}[H]
 	\centering
-	\caption{Precisão pontual dos modelos afinados (\code{tuned\_metrics.csv}). Negrito = melhor por dataset.}
+	\caption{Precisão pontual dos modelos afinados (\code{tuned\_metrics.csv}).}
 	\label{tab:point}
 	\scriptsize
 	\setlength{\tabcolsep}{2.3pt}
@@ -269,17 +269,17 @@ A Tabela~\ref{tab:point} e a Figura~\ref{fig:point} mostram que a afinação red
 		\midrule
 		\textit{Concrete} & Linear & 10,627 & 9,796 & 11,047 & 7,746 & 7,859 & MSE \\
 		\textit{Concrete} & \code{GBR} & 4,744 & 4,487 & 4,791 & 3,082 & 3,361 & MSE \\
-		\rowcolor{gray!35}\textit{Concrete} & \textbf{\code{HistGBR}} & \textbf{4,634} & \textbf{4,402} & \textbf{4,241} & \textbf{2,830} & \textbf{2,817} & $q_{0,5}$ \\
+		\textit{Concrete} & \textbf{\code{HistGBR}} & \textbf{4,634} & \textbf{4,402} & \textbf{4,241} & \textbf{2,830} & \textbf{2,817} & $q_{0,5}$ \\
 		\textit{Concrete} & \code{RF/QRF} & 5,301 & 5,549 & 5,293 & 3,801 & 3,545 & $q_{0,5}$ \\
 		\midrule
 		\textit{Energy} & Linear & 2,916 & 3,026 & 3,090 & 2,182 & 2,122 & $q_{0,5}$ \\
-		\textit{Energy} & \code{GBR} & \cellcolor{gray!50}\textbf{0,372} & 0,418 & 0,427 & 0,280 & 0,290 & MSE \\
-		\rowcolor{gray!35}\textit{Energy} & \textbf{\code{HistGBR}} & 0,394 & \textbf{0,353} & \textbf{0,387} & \textbf{0,258} & \textbf{0,268} & MSE \\
+		\textit{Energy} & \code{GBR} & 0,372 & 0,418 & 0,427 & 0,280 & 0,290 & MSE \\
+		\textit{Energy} & \textbf{\code{HistGBR}} & 0,394 & \textbf{0,353} & \textbf{0,387} & \textbf{0,258} & \textbf{0,268} & MSE \\
 		\textit{Energy} & \code{RF/QRF} & 0,512 & 0,512 & 0,566 & 0,373 & 0,383 & MSE \\
 		\midrule
 		\textit{California} & Linear & 0,721 & 0,746 & 0,764 & 0,533 & 0,512 & $q_{0,5}$ \\
 		\textit{California} & \code{GBR} & 0,469 & 0,460 & 0,507 & 0,306 & 0,323 & MSE \\
-		\rowcolor{gray!35}\textit{California} & \textbf{\code{HistGBR}} & \textbf{0,457} & \textbf{0,438} & \textbf{0,474} & \textbf{0,288} & \textbf{0,296} & MSE \\
+		\textit{California} & \textbf{\code{HistGBR}} & \textbf{0,457} & \textbf{0,438} & \textbf{0,474} & \textbf{0,288} & \textbf{0,296} & MSE \\
 		\textit{California} & \code{RF/QRF} & 0,499 & 0,496 & 0,502 & 0,322 & 0,305 & $q_{0,5}$ \\
 		\bottomrule
 	\end{tabular}
@@ -299,18 +299,18 @@ Na \textit{Pinball Loss} (Tabela~\ref{tab:pinball} e Figura~\ref{fig:pinball}), 
 		& & \textbf{$L_{0,1}$} & \textbf{$L_{0,1}$} & \textbf{$L_{0,5}$} & \textbf{$L_{0,5}$} & \textbf{$L_{0,9}$} & \textbf{$L_{0,9}$} & \textbf{Quant.} \\
 		\midrule
 		\textit{Concrete} & Linear & 3,866 & 1,638 & 3,873 & 3,929 & 3,880 & 1,546 & 2,371 \\
-		\textit{Concrete} & \code{GBR} & 1,264 & 0,822 & 1,541 & 1,680 & 1,818 & \cellcolor{gray!50}\textbf{0,902} & 1,135 \\
-		\textit{Concrete} & \textbf{\code{HistGBR}} & 1,166 & 0,928 & 1,415 & \cellcolor{gray!50}\textbf{1,408} & 1,664 & 0,975 & \cellcolor{gray!50}\textbf{1,104} \\
-		\textit{Concrete} & \code{RF/QRF} & 1,567 & \cellcolor{gray!50}\textbf{0,816} & 1,900 & 1,772 & 2,234 & 1,041 & 1,210 \\
+		\textit{Concrete} & \code{GBR} & 1,264 & 0,822 & 1,541 & 1,680 & 1,818 & 0,902 & 1,135 \\
+		\textit{Concrete} & \textbf{\code{HistGBR}} & 1,166 & 0,928 & 1,415 & 1,408 & 1,664 & 0,975 & 1,104 \\
+		\textit{Concrete} & \code{RF/QRF} & 1,567 & 0,816 & 1,900 & 1,772 & 2,234 & 1,041 & 1,210 \\
 		\midrule
 		\textit{Energy} & Linear & 0,997 & 0,447 & 1,091 & 1,061 & 1,185 & 0,351 & 0,620 \\
-		\textit{Energy} & \textbf{\code{GBR}} & 0,128 & \cellcolor{gray!50}\textbf{0,083} & 0,140 & 0,145 & 0,152 & 0,076 & \cellcolor{gray!50}\textbf{0,102} \\
-		\textit{Energy} & \code{HistGBR} & 0,130 & 0,113 & 0,129 & \cellcolor{gray!50}\textbf{0,134} & 0,128 & 0,075 & 0,107 \\
-		\textit{Energy} & \code{RF/QRF} & 0,199 & 0,102 & 0,187 & 0,192 & 0,174 & \cellcolor{gray!50}\textbf{0,069} & 0,121 \\
+		\textit{Energy} & \textbf{\code{GBR}} & 0,128 & 0,083 & 0,140 & 0,145 & 0,152 & 0,076 & 0,102 \\
+		\textit{Energy} & \code{HistGBR} & 0,130 & 0,113 & 0,129 & 0,134 & 0,128 & 0,075 & 0,107 \\
+		\textit{Energy} & \code{RF/QRF} & 0,199 & 0,102 & 0,187 & 0,192 & 0,174 & 0,069 & 0,121 \\
 		\midrule
 		\textit{California} & Linear & 0,265 & 0,090 & 0,267 & 0,256 & 0,268 & 0,154 & 0,167 \\
 		\textit{California} & \code{GBR} & 0,155 & 0,065 & 0,153 & 0,162 & 0,151 & 0,095 & 0,107 \\
-		\textit{California} & \textbf{\code{HistGBR}} & 0,146 & \cellcolor{gray!50}\textbf{0,062} & 0,144 & \cellcolor{gray!50}\textbf{0,148} & 0,142 & \cellcolor{gray!50}\textbf{0,086} & \cellcolor{gray!50}\textbf{0,099} \\
+		\textit{California} & \textbf{\code{HistGBR}} & 0,146 & 0,062 & 0,144 & 0,148 & 0,142 & 0,086 & 0,099 \\
 		\textit{California} & \code{RF/QRF} & 0,165 & 0,065 & 0,161 & 0,152 & 0,157 & 0,088 & 0,102 \\
 		\bottomrule
 	\end{tabular}
@@ -331,20 +331,20 @@ A Tabela~\ref{tab:intervals} e as Figuras~\ref{fig:intervals} e~\ref{fig:best_pi
 		\textbf{Dataset} & \textbf{Família} & \textbf{PICP} & \textbf{Desv.} & \textbf{MPIW} & \textbf{Cruz.} & \textbf{N.\textordmasculine} \\
 		\textbf{($n_{\text{teste}}$)} & & \textbf{(\%)} & \textbf{(pp)} & & \textbf{(\%)} & \textbf{cruz.} \\
 		\midrule
-		\textit{Concrete} (206) & Linear & 81,07 & +1,07 & 27,17 & \cellcolor{gray!50}\textbf{0,00} & 0 \\
+		\textit{Concrete} (206) & Linear & 81,07 & +1,07 & 27,17 & 0,00 & 0 \\
 		\textit{Concrete} (206) & \code{GBR} & 63,11 & $-$16,89 & 9,78 & 15,53 & 32 \\
 		\textit{Concrete} (206) & \code{HistGBR} & 58,25 & $-$21,75 & 8,83 & 17,48 & 36 \\
-		\textit{Concrete} (206) & \textbf{\code{RF/QRF}} & \cellcolor{gray!50}\textbf{82,52} & +2,52 & \cellcolor{gray!50}\textbf{13,27} & \cellcolor{gray!50}\textbf{0,00} & 0 \\
+		\textit{Concrete} (206) & \textbf{\code{RF/QRF}} & 82,52 & +2,52 & 13,27 & 0,00 & 0 \\
 		\midrule
-		\textit{Energy} (154) & \cellcolor{gray!50}\textbf{Linear} & \cellcolor{gray!50}\textbf{77,27} & $-$2,73 & 6,70 & \cellcolor{gray!50}\textbf{0,00} & 0 \\
+		\textit{Energy} (154) & Linear & 77,27 & $-$2,73 & 6,70 & 0,00 & 0 \\
 		\textit{Energy} (154) & \code{GBR} & 66,88 & $-$13,12 & 1,05 & 12,99 & 20 \\
 		\textit{Energy} (154) & \code{HistGBR} & 54,55 & $-$25,45 & 1,05 & 18,18 & 28 \\
-		\textit{Energy} (154) & \code{RF/QRF} & 68,18 & $-$11,82 & 0,81 & \cellcolor{gray!50}\textbf{0,00} & 0 \\
+		\textit{Energy} (154) & \code{RF/QRF} & 68,18 & $-$11,82 & 0,81 & 0,00 & 0 \\
 		\midrule
-		\textit{California} (4\,128) & \cellcolor{gray!50}\textbf{Linear} & \cellcolor{gray!50}\textbf{79,89} & $-$0,11 & 1,63 & 0,12 & 5 \\
+		\textit{California} (4\,128) & Linear & 79,89 & $-$0,11 & 1,63 & 0,12 & 5 \\
 		\textit{California} (4\,128) & \code{GBR} & 74,20 & $-$5,80 & 0,98 & 2,45 & 101 \\
 		\textit{California} (4\,128) & \code{HistGBR} & 70,35 & $-$9,65 & 0,85 & 2,96 & 122 \\
-		\textit{California} (4\,128) & \code{RF/QRF} & 87,79 & +7,79 & 1,20 & \cellcolor{gray!50}\textbf{0,00} & 0 \\
+		\textit{California} (4\,128) & \code{RF/QRF} & 87,79 & +7,79 & 1,20 & 0,00 & 0 \\
 		\bottomrule
 	\end{tabular}
 \end{table}
@@ -376,7 +376,7 @@ A análise separada das caudas (Tabela~\ref{tab:tail} e Figuras~\ref{fig:tail} e
 		\textit{Energy} & \code{HistGBR} & 25,97 & 19,48 & 8,92 & 57,79 & +3,25 & $-$0,0030 \\
 		\textit{Energy} & \code{RF/QRF} & 18,83 & 12,99 & 6,75 & 68,18 & 0,00 & 0,0000 \\
 		\midrule
-		\textit{California} & Linear & 10,20 & 9,91 & \cellcolor{gray!35}\textbf{0,39} & 79,89 & 0,00 & $-$0,0001 \\
+		\textit{California} & Linear & 10,20 & 9,91 & 0,39 & 79,89 & 0,00 & $-$0,0001 \\
 		\textit{California} & \code{GBR} & 13,57 & 12,43 & 2,22 & 74,93 & +0,73 & $-$0,0002 \\
 		\textit{California} & \code{HistGBR} & 15,43 & 14,46 & 3,57 & 71,05 & +0,70 & $-$0,0002 \\
 		\textit{California} & \code{RF/QRF} & 6,32 & 5,89 & 3,27 & 87,79 & 0,00 & 0,0000 \\
@@ -402,13 +402,13 @@ Nas 184 observações de teste censuradas ($y\ge 5{,}0$, 4,46\%; Tabela~\ref{tab
 		& & \textbf{(\%)} & & \textbf{(\%)} & & \textbf{Méd.} & \textbf{(\%)} \\
 		\midrule
 		Linear & Não cens. & 81,36 & 1,59 & 0,13 & 0,133 & 0,149 & 1,72 \\
-		Linear & Cens. & \cellcolor{gray!50}\textbf{48,37} & 2,44 & 0,00 & \cellcolor{gray!50}\textbf{0,605} & 0,544 & 51,63 \\
+		Linear & Cens. & 48,37 & 2,44 & 0,00 & 0,605 & 0,544 & 51,63 \\
 		\code{GBR} & Não cens. & 76,45 & 0,96 & 1,70 & 0,088 & 0,100 & 1,77 \\
-		\code{GBR} & Cens. & \cellcolor{gray!50}\textbf{26,09} & 1,21 & \cellcolor{gray!50}\textbf{18,48} & \cellcolor{gray!50}\textbf{0,255} & 0,265 & 63,04 \\
+		\code{GBR} & Cens. & 26,09 & 1,21 & 18,48 & 0,255 & 0,265 & 63,04 \\
 		\code{HistGBR} & Não cens. & 72,69 & 0,83 & 2,33 & 0,080 & 0,092 & 1,57 \\
-		\code{HistGBR} & Cens. & \cellcolor{gray!50}\textbf{20,11} & 1,16 & \cellcolor{gray!50}\textbf{16,30} & \cellcolor{gray!50}\textbf{0,228} & 0,237 & 59,24 \\
+		\code{HistGBR} & Cens. & 20,11 & 1,16 & 16,30 & 0,228 & 0,237 & 59,24 \\
 		\code{RF/QRF} & Não cens. & 88,01 & 1,19 & 0,00 & 0,086 & 0,097 & 6,34 \\
-		\code{RF/QRF} & Cens. & \cellcolor{gray!50}\textbf{83,15} & 1,43 & \cellcolor{gray!50}\textbf{0,00} & \cellcolor{gray!50}\textbf{0,121} & 0,204 & 83,15 \\
+		\code{RF/QRF} & Cens. & 83,15 & 1,43 & 0,00 & 0,121 & 0,204 & 83,15 \\
 		\bottomrule
 	\end{tabular}
 \end{table}
@@ -457,10 +457,10 @@ A Tabela~\ref{tab:scaler} apresenta a ablação de \code{StandardScaler} nas ár
 		\textit{Concrete} & \code{HistGBR} & +0,0001 & +0,0000 & $-$0,0000 & 0,00 & $-$0,0002 \\
 		\textit{Concrete} & \code{RF/QRF} & $-$0,0015 & +0,0020 & $-$0,0031 & +0,49 & +0,0073 \\
 		\textit{Energy} & \code{GBR} & $-$0,0003 & $-$0,0000 & +0,0000 & 0,00 & +0,0000 \\
-		\rowcolor{gray!50}\textit{Energy} & \code{HistGBR} & \textbf{0,0000} & \textbf{0,0000} & \textbf{0,0000} & \textbf{0,00} & \textbf{0,0000} \\
+		\textit{Energy} & \code{HistGBR} & 0,0000 & 0,0000 & 0,0000 & 0,00 & 0,0000 \\
 		\textit{Energy} & \code{RF/QRF} & $-$0,0078 & +0,0035 & +0,0004 & $-$1,30 & +0,0027 \\
 		\textit{California} & \code{GBR} & +0,0001 & $-$0,0000 & $-$0,0000 & $-$0,02 & $-$0,0000 \\
-		\rowcolor{gray!50}\textit{California} & \code{HistGBR} & \textbf{0,0000} & \textbf{0,0000} & \textbf{0,0000} & \textbf{0,00} & \textbf{0,0000} \\
+		\textit{California} & \code{HistGBR} & 0,0000 & 0,0000 & 0,0000 & 0,00 & 0,0000 \\
 		\textit{California} & \code{RF/QRF} & +0,0002 & +0,0002 & +0,0000 & +0,07 & $-$0,0002 \\
 		\bottomrule
 	\end{tabular}
