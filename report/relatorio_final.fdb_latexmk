@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1798569934.39652 "c:/Users/Ze.PORTATILZE/Desktop/Material_MEEC/4ano/1semestre/Aprendizagem_Computacional/Quantile_regression_Losses/report/relatorio_final.tex" "relatorio_final.pdf" "relatorio_final" 1798569940.96807 0
+["pdflatex"] 1798572329.94673 "c:/Users/Ze.PORTATILZE/Desktop/Material_MEEC/4ano/1semestre/Aprendizagem_Computacional/Quantile_regression_Losses/report/relatorio_final.tex" "relatorio_final.pdf" "relatorio_final" 1798572349.31724 0
   "../results/figures/california_censoring_impact.png" 1798558253 387607 a62939b59695cb946b9005e458aa2bc6 ""
   "../results/figures/crossing_before_after_sorting.png" 1798558253 454510 619bc18b9330c81523114c9ab2c83589 ""
   "../results/figures/model_comparison_intervals.png" 1798558253 470655 eb28eac460cdfe4830ba5306f1282f0a ""
@@ -10,7 +10,7 @@
   "../results/figures/prediction_intervals_best_energy.png" 1798558253 307533 81089dbf1f4f4b1346e1688c7277564f ""
   "../results/figures/tail_calibration.png" 1798558253 562496 a3e2af195852da9decc8119e85e755ea ""
   "../results/figures/target_distributions.png" 1796744149 386602 21f55b232ec6ed09c07f9d863181179a ""
-  "C:/Users/Ze.PORTATILZE/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1798569927 82507 a9eef8696c92627b87e9975edea03b2a ""
+  "C:/Users/Ze.PORTATILZE/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1798570467 82507 a9eef8696c92627b87e9975edea03b2a ""
   "C:/Users/Ze.PORTATILZE/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1798569611 13434582 1d9e3b5a7e73533a524ebb4a5cc39f9d ""
   "C:/Users/Ze.PORTATILZE/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc" 1458473887 4993 80dc9bab7f31fb78a000ccfed0e27cab ""
   "C:/Users/Ze.PORTATILZE/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc" 1256929440 2375 baa924870cfb487815765f9094cf3728 ""
@@ -105,6 +105,7 @@
   "C:/Users/Ze.PORTATILZE/AppData/Local/Programs/MiKTeX/tex/latex/booktabs/booktabs.sty" 1579093635 6253 f1cb470c9199e7110a27851508ed7a5c ""
   "C:/Users/Ze.PORTATILZE/AppData/Local/Programs/MiKTeX/tex/latex/caption/caption.sty" 1696169587 56128 c2ccf1a29d78c33bc553880402e4fb9a ""
   "C:/Users/Ze.PORTATILZE/AppData/Local/Programs/MiKTeX/tex/latex/caption/caption3.sty" 1696169587 72619 ee90b6612147680fd73c3b1406a74245 ""
+  "C:/Users/Ze.PORTATILZE/AppData/Local/Programs/MiKTeX/tex/latex/colortbl/colortbl.sty" 1779548668 13080 f98a2553799c9b6bab45c92c96381908 ""
   "C:/Users/Ze.PORTATILZE/AppData/Local/Programs/MiKTeX/tex/latex/enumitem/enumitem.sty" 1738917170 52272 63d293bc0d496619edb57585740861a2 ""
   "C:/Users/Ze.PORTATILZE/AppData/Local/Programs/MiKTeX/tex/latex/epstopdf-pkg/epstopdf-base.sty" 1623003186 13886 d1306dcf79a944f6988e688c1785f9ce ""
   "C:/Users/Ze.PORTATILZE/AppData/Local/Programs/MiKTeX/tex/latex/etoolbox/etoolbox.sty" 1759409308 46885 8953c67ffba03252c6090aa19568b8ba ""
@@ -157,10 +158,10 @@
   "C:/Users/Ze.PORTATILZE/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/Ze.PORTATILZE/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "assets/loss_functions_mse_vs_pinball.png" 1798558253 175415 f14a5dca3d8d5acba2e0826a5dfa66cc ""
-  "c:/Users/Ze.PORTATILZE/Desktop/Material_MEEC/4ano/1semestre/Aprendizagem_Computacional/Quantile_regression_Losses/report/relatorio_final.tex" 1798566050 42318 9544bc4a5c9035a98327930dd408b9d1 ""
-  "relatorio_final.aux" 1798569940 20668 b51e310209f5ebc1da3f896daa14ffcf "pdflatex"
-  "relatorio_final.out" 1798569940 4173 f9be7268397f82c6d3c3f9469c237b2a "pdflatex"
-  "relatorio_final.tex" 1798566050 42318 9544bc4a5c9035a98327930dd408b9d1 ""
+  "c:/Users/Ze.PORTATILZE/Desktop/Material_MEEC/4ano/1semestre/Aprendizagem_Computacional/Quantile_regression_Losses/report/relatorio_final.tex" 1798572328 43120 a8d0bb52577c1e6461ddfc18493b4d96 ""
+  "relatorio_final.aux" 1798572348 20668 b51e310209f5ebc1da3f896daa14ffcf "pdflatex"
+  "relatorio_final.out" 1798572348 4173 f9be7268397f82c6d3c3f9469c237b2a "pdflatex"
+  "relatorio_final.tex" 1798572328 43120 a8d0bb52577c1e6461ddfc18493b4d96 ""
   (generated)
   "relatorio_final.aux"
   "relatorio_final.fls"
