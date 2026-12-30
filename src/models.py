@@ -305,6 +305,7 @@ def build_model_pipeline(
             params = {
                 "n_estimators": 200,
                 "random_state": RANDOM_STATE,
+                # Single-threaded to avoid nested parallelism inside GridSearchCV(n_jobs=-1).
                 "n_jobs": 1,
                 **overrides,
             }
@@ -313,6 +314,7 @@ def build_model_pipeline(
             params = {
                 "n_estimators": 200,
                 "random_state": RANDOM_STATE,
+                # Parallelized internally because QRF uses a manual CV loop in src/tuning.py.
                 "n_jobs": -1,
                 **overrides,
             }

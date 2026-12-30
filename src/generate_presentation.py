@@ -188,16 +188,15 @@ def add_picture_fit(slide, path: Path, left, top, max_w, max_h, valign: str = "c
     return pic
 
 
-def add_footer(slide, number: int, dark: bool = False) -> None:
+def add_footer(slide, number: int) -> None:
     """Add a discreet footer with the deck name and slide counter."""
-    color = MUTED
     tf = add_textbox(slide, MARGIN_X, Inches(7.02), Inches(10), Inches(0.35), MSO_ANCHOR.MIDDLE, "Footer")
-    add_rich_text(tf.paragraphs[0], FOOTER_TEXT, size=11, color=color, bold_color=None)
+    add_rich_text(tf.paragraphs[0], FOOTER_TEXT, size=11, color=MUTED, bold_color=None)
     tf = add_textbox(slide, SLIDE_W - MARGIN_X - Inches(1.2), Inches(7.02), Inches(1.2), Inches(0.35),
                      MSO_ANCHOR.MIDDLE, "Footer")
     p = tf.paragraphs[0]
     p.alignment = PP_ALIGN.RIGHT
-    add_rich_text(p, f"{number} / {TOTAL_SLIDES}", size=11, color=ORANGE if not dark else WHITE, bold=True,
+    add_rich_text(p, f"{number} / {TOTAL_SLIDES}", size=11, color=ORANGE, bold=True,
                   bold_color=None)
 
 
@@ -250,7 +249,6 @@ def load_facts() -> dict:
     con = preds[preds["dataset_key"] == "concrete"].copy()
     con["quintile"] = pd.qcut(con["y_true"], 5, labels=False)
     con_top = con[con["quintile"] == 4]
-    con_bottom = con[con["quintile"] == 0]
 
     return {
         "m": metrics,
@@ -259,10 +257,7 @@ def load_facts() -> dict:
         "cal_width_low": float(cal_width.iloc[0]),
         "cal_width_high": float(cal_width.iloc[-1]),
         "cal_capped_cov": 100.0 * float(cal_capped["is_covered"].mean()),
-        "cal_capped_n": int(len(cal_capped)),
         "con_top_cov": 100.0 * float(con_top["is_covered"].mean()),
-        "con_top_above": 100.0 * float((con_top["y_true"] > con_top["y_pred_q90"]).mean()),
-        "con_bottom_cov": 100.0 * float(con_bottom["is_covered"].mean()),
         "cross_min": float(metrics["crossing_rate_pct"].min()),
         "cross_max": float(metrics["crossing_rate_pct"].max()),
     }

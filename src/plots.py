@@ -35,7 +35,6 @@ PALETTE = {
     "covered": "#1B9E77",
     "uncovered": "#D92B2B",
     "censor": "#C0392B",
-    "reference": "#333333",
 }
 
 

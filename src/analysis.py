@@ -56,7 +56,6 @@ from src.models import (
 )
 from src.plots import (
     DPI,
-    FAMILY_COLORS,
     FAMILY_SHORT_LABELS,
     FIGURES_DIR,
     PALETTE,

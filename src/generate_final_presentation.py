@@ -43,7 +43,6 @@ OUTPUT_PATH = ROOT_DIR / "report" / "final_presentation.pptx"
 # --- Visual identity (matching src/generate_presentation.py) ----------------
 NAVY = RGBColor(0x1B, 0x36, 0x5D)
 ORANGE = RGBColor(0xD9, 0x5F, 0x02)
-ORANGE_LIGHT = RGBColor(0xF5, 0x9E, 0x0B)
 RED_ACCENT = RGBColor(0xB9, 0x1C, 0x1C)
 GREEN_ACCENT = RGBColor(0x15, 0x80, 0x3D)
 BACKGROUND = RGBColor(0xF7, 0xF8, 0xFA)
@@ -84,12 +83,11 @@ FOOTER_TEXT = "Quantile Regression Losses vs. MSE  |  Final Presentation  |  Mac
 # Inline markup: **bold**, *italic*, `code`, _{subscript}, ^{superscript}
 _TOKEN_RE = re.compile(r"(\*\*.+?\*\*|\*.+?\*|`.+?`|_\{.+?\}|\^\{.+?\})")
 
-# Verified numbers matching results/metrics/*.csv and report/relatorio_final.md
+# Verified numbers interpolated directly into slides
 EXPECTED_FACTS = {
     "n_concrete": "1,030",
     "n_energy": "768",
     "n_california": "20,640",
-    "n_test_california": "4,128",
     "mse_rmse_wins": "10",
     "median_mae_wins": "5",
     "pinball_01_red_min": "13.57",
@@ -107,10 +105,6 @@ EXPECTED_FACTS = {
     "concrete_qrf_picp": "82.52",
     "concrete_qrf_mpiw": "13.27",
     "concrete_linear_mpiw": "27.17",
-    "boost_lower_miss_min": "13.57",
-    "boost_lower_miss_max": "25.97",
-    "boost_upper_miss_min": "12.43",
-    "boost_upper_miss_max": "19.48",
     "boost_sort_picp_delta_min": "0.70",
     "boost_sort_picp_delta_max": "3.25",
     "energy_hgb_sorted_picp": "57.79",
@@ -119,9 +113,6 @@ EXPECTED_FACTS = {
     "cal_censored_gbr_picp": "26.09",
     "cal_censored_hgb_picp": "20.11",
     "cal_censored_qrf_picp": "83.15",
-    "cal_censored_gbr_q90_ratio": "2.90",
-    "cal_censored_hgb_q90_ratio": "2.86",
-    "hgb_scaler_strict_invariant": "True",
     "scaler_max_abs_delta_rmse": "0.0078",
     "scaler_max_abs_delta_pinball": "0.0031",
     "scaler_max_abs_delta_picp": "1.30",
@@ -138,6 +129,19 @@ EXPECTED_FACTS = {
     "conflict_hgb_mse_err": "\u221211.99",
     "conflict_hgb_q50_pred": "53.50",
     "conflict_hgb_q50_err": "\u22122.40",
+}
+
+# Audit-only checks verifying consistency with results/metrics/*.csv and report/relatorio_final.md
+# (not interpolated directly into slide text).
+EXPECTED_AUDIT_FACTS = {
+    "n_test_california": "4,128",
+    "boost_lower_miss_min": "13.57",
+    "boost_lower_miss_max": "25.97",
+    "boost_upper_miss_min": "12.43",
+    "boost_upper_miss_max": "19.48",
+    "cal_censored_gbr_q90_ratio": "2.90",
+    "cal_censored_hgb_q90_ratio": "2.86",
+    "hgb_scaler_strict_invariant": "True",
 }
 
 
@@ -370,8 +374,7 @@ def add_picture_fit(slide, path: Path, left, top, max_w, max_h, valign: str = "c
 def add_footer(slide, label: str) -> None:
     """Add a discreet footer with the deck name and slide counter."""
     tf = add_textbox(slide, MARGIN_X, Inches(7.04), Inches(10.5), Inches(0.32), MSO_ANCHOR.MIDDLE, "Footer")
-    add_rich_text(tf.paragraphs[0], label_left := FOOTER_TEXT, size=11, color=MUTED, bold_color=None)
-    del label_left
+    add_rich_text(tf.paragraphs[0], FOOTER_TEXT, size=11, color=MUTED, bold_color=None)
     tf = add_textbox(
         slide,
         SLIDE_W - MARGIN_X - Inches(1.5),
@@ -517,7 +520,6 @@ def load_facts() -> dict[str, str]:
         "n_concrete": f"{int(summary.loc['concrete', 'n_samples']):,}",
         "n_energy": f"{int(summary.loc['energy', 'n_samples']):,}",
         "n_california": f"{int(summary.loc['california', 'n_samples']):,}",
-        "n_test_california": f"{cal_n_test:,}",
         "mse_rmse_wins": f"{int((tuned['mse_rmse'] < tuned['q50_rmse']).sum())}",
         "median_mae_wins": f"{int((tuned['q50_mae'] < tuned['mse_mae']).sum())}",
         "pinball_01_red_min": f"{float(red_01.min()):.2f}",
@@ -535,10 +537,6 @@ def load_facts() -> dict[str, str]:
         "concrete_qrf_picp": f"{float(con_qrf['picp_80_pct']):.2f}",
         "concrete_qrf_mpiw": f"{float(con_qrf['mpiw_80']):.2f}",
         "concrete_linear_mpiw": f"{float(con_lin['mpiw_80']):.2f}",
-        "boost_lower_miss_min": f"{float(tails_boost['lower_miss_pct'].min()):.2f}",
-        "boost_lower_miss_max": f"{float(tails_boost['lower_miss_pct'].max()):.2f}",
-        "boost_upper_miss_min": f"{float(tails_boost['upper_miss_pct'].min()):.2f}",
-        "boost_upper_miss_max": f"{float(tails_boost['upper_miss_pct'].max()):.2f}",
         "boost_sort_picp_delta_min": f"{float(cross_boost['picp_delta_pp'].min()):.2f}",
         "boost_sort_picp_delta_max": f"{float(cross_boost['picp_delta_pp'].max()):.2f}",
         "energy_hgb_sorted_picp": f"{ene_hgb_sorted_picp:.2f}",
@@ -547,9 +545,6 @@ def load_facts() -> dict[str, str]:
         "cal_censored_gbr_picp": f"{float(cen_only.loc['gbr', 'picp_80_pct']):.2f}",
         "cal_censored_hgb_picp": f"{float(cen_only.loc['hgb', 'picp_80_pct']):.2f}",
         "cal_censored_qrf_picp": f"{float(cen_only.loc['qrf', 'picp_80_pct']):.2f}",
-        "cal_censored_gbr_q90_ratio": f"{gbr_q90_ratio:.2f}",
-        "cal_censored_hgb_q90_ratio": f"{hgb_q90_ratio:.2f}",
-        "hgb_scaler_strict_invariant": str(strict_inv),
         "scaler_max_abs_delta_rmse": f"{float(scaler['delta_mse_rmse'].abs().max()):.4f}",
         "scaler_max_abs_delta_pinball": f"{float(scaler['delta_mean_pinball'].abs().max()):.4f}",
         "scaler_max_abs_delta_picp": f"{float(scaler['delta_picp_80_pp'].abs().max()):.2f}",
@@ -568,9 +563,23 @@ def load_facts() -> dict[str, str]:
         "conflict_hgb_q50_err": fmt_signed_minus(q50_pred_106 - y_106, 2),
     }
 
+    audit_facts = {
+        "n_test_california": f"{cal_n_test:,}",
+        "boost_lower_miss_min": f"{float(tails_boost['lower_miss_pct'].min()):.2f}",
+        "boost_lower_miss_max": f"{float(tails_boost['lower_miss_pct'].max()):.2f}",
+        "boost_upper_miss_min": f"{float(tails_boost['upper_miss_pct'].min()):.2f}",
+        "boost_upper_miss_max": f"{float(tails_boost['upper_miss_pct'].max()):.2f}",
+        "cal_censored_gbr_q90_ratio": f"{gbr_q90_ratio:.2f}",
+        "cal_censored_hgb_q90_ratio": f"{hgb_q90_ratio:.2f}",
+        "hgb_scaler_strict_invariant": str(strict_inv),
+    }
+
     for k, expected in EXPECTED_FACTS.items():
         if facts.get(k) != expected:
             raise ValueError(f"Fact mismatch for '{k}': expected {expected!r}, got {facts.get(k)!r}")
+    for k, expected in EXPECTED_AUDIT_FACTS.items():
+        if audit_facts.get(k) != expected:
+            raise ValueError(f"Audit fact mismatch for '{k}': expected {expected!r}, got {audit_facts.get(k)!r}")
     return facts
 
 

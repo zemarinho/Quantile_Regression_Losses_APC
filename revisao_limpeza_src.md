@@ -1,6 +1,6 @@
 # Revisão de Código e Oportunidades de Limpeza — `src/`
 
-> **Nota:** Esta revisão é apenas diagnóstica. Nenhum ficheiro existente em `src/` (ou no resto do repositório) foi alterado ou apagado.
+> **Nota:** Os itens **P0** e **P1** já foram aplicados e verificados (com equivalência confirmada face aos resultados guardados em `results/` e `report/`). Os itens **P2** permanecem opcionais e não foram alterados.
 
 ## Resumo Executivo
 
@@ -133,15 +133,15 @@ Isto garante **100% de reprodutibilidade** dos números e conclusões já report
 ## 5. Plano de Ação Sugerido (Por Prioridade)
 
 ### P0 — Limpeza imediata (~5 min, risco zero)
-- [ ] Remover `src/processing.py` (`git rm src/processing.py`).
-- [ ] Remover `src/.ipynb_checkpoints/` do repositório (`git rm -r src/.ipynb_checkpoints`).
-- [ ] Deixar de rastrear `src/__pycache__/` (`git rm --cached -r src/__pycache__`).
+- [x] Remover `src/processing.py` (`git rm src/processing.py`).
+- [x] Remover `src/.ipynb_checkpoints/` do repositório (`git rm -r src/.ipynb_checkpoints`).
+- [x] Deixar de rastrear `src/__pycache__/` (`git rm --cached -r src/__pycache__`).
 
 ### P1 — Higiene rápida de código (~15 min, risco muito baixo)
-- [ ] Remover imports não usados: `Path` (`src/preprocessing.py`), `FAMILY_COLORS` (`src/analysis.py`).
-- [ ] Remover constantes/variáveis/parâmetros mortos: `PALETTE["reference"]` (`src/plots.py`), `best_fold_means` e `cv_selection_*` (`src/tuning.py`), `dark` e variáveis não usadas em `load_facts()` (`src/generate_presentation.py`), `ORANGE_LIGHT` e `label_left := ...; del label_left` (`src/generate_final_presentation.py`).
-- [ ] Separar/documentar as 8 chaves de auditoria em `EXPECTED_FACTS` (`src/generate_final_presentation.py`).
-- [ ] Adicionar comentários de intenção em `src/tuning.py` (L341) e `src/models.py` (L308 vs. L316).
+- [x] Remover imports não usados: `Path` (`src/preprocessing.py`), `FAMILY_COLORS` (`src/analysis.py`).
+- [x] Remover constantes/variáveis/parâmetros mortos: `PALETTE["reference"]` (`src/plots.py`), `best_fold_means` e `cv_selection_*` (`src/tuning.py`), `dark` e variáveis não usadas em `load_facts()` (`src/generate_presentation.py`), `ORANGE_LIGHT` e `label_left := ...; del label_left` (`src/generate_final_presentation.py`).
+- [x] Separar/documentar as 8 chaves de auditoria em `EXPECTED_FACTS` (`src/generate_final_presentation.py`).
+- [x] Adicionar comentários de intenção em `src/tuning.py` (L341) e `src/models.py` (L308 vs. L316).
 
 ### P2 — Refatoração estrutural (opcional / pós-entrega)
 - [ ] Extrair `build_estimator(...)` em `src/models.py` e reutilizar em `build_gbr_pipeline`, `build_model_pipeline` e `src/analysis.py`.

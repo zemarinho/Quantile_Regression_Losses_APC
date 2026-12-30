@@ -140,7 +140,6 @@ def _tune_qrf_quantiles(
     best_mean_pb = float("inf")
     best_params: dict[str, Any] = {}
     best_fold_scores: dict[float, list[float]] = {}
-    best_fold_means: list[float] = []
 
     for params in raw_grid:
         fold_scores: dict[float, list[float]] = {q: [] for q in QUANTILE_LEVELS}
@@ -169,7 +168,6 @@ def _tune_qrf_quantiles(
             best_mean_pb = mean_pb
             best_params = dict(params)
             best_fold_scores = fold_scores
-            best_fold_means = fold_means
 
     # Refit one forest on the full training set using the winning hyperparameters.
     final_scaler = StandardScaler()
@@ -199,8 +197,6 @@ def _tune_qrf_quantiles(
             "cv_metric": f"pinball_{q:.1f}",
             "cv_score_mean": float(np.mean(best_fold_scores[q])),
             "cv_score_std": float(np.std(best_fold_scores[q])),
-            "cv_selection_mean_pinball": float(best_mean_pb),
-            "cv_selection_std_pinball": float(np.std(best_fold_means)),
             "best_params": best_params,
             "fit_time_s": float(elapsed),
         }
@@ -338,6 +334,7 @@ def run_family_on_dataset(
                 "model_label": family_label,
                 "model_variant": model_spec.key,
                 "loss": model_spec.loss,
+                # Sentinel -1.0 for MSE (no quantile alpha) so cv_results.csv stays NaN-free.
                 "alpha": model_spec.alpha if model_spec.alpha is not None else -1.0,
                 "cv_n_splits": CV_N_SPLITS,
                 "cv_metric": meta["cv_metric"],
