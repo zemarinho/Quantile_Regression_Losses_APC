@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1798657710.8051 "c:/Users/Ze.PORTATILZE/Desktop/Material_MEEC/4ano/1semestre/Aprendizagem_Computacional/Quantile_regression_Losses/report/relatorio_final.tex" "relatorio_final.pdf" "relatorio_final" 1798657718.04048 0
+["pdflatex"] 1798710740.42667 "c:/Users/Ze.PORTATILZE/Desktop/Material_MEEC/4ano/1semestre/Aprendizagem_Computacional/Quantile_regression_Losses/report/relatorio_final.tex" "relatorio_final.pdf" "relatorio_final" 1798710747.69975 0
   "../results/figures/california_censoring_impact.png" 1798558253 387607 a62939b59695cb946b9005e458aa2bc6 ""
   "../results/figures/crossing_before_after_sorting.png" 1798558253 454510 619bc18b9330c81523114c9ab2c83589 ""
   "../results/figures/model_comparison_intervals.png" 1798558253 470655 eb28eac460cdfe4830ba5306f1282f0a ""
@@ -157,10 +157,10 @@
   "C:/Users/Ze.PORTATILZE/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/Ze.PORTATILZE/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "assets/loss_functions_mse_vs_pinball.png" 1798558253 175415 f14a5dca3d8d5acba2e0826a5dfa66cc ""
-  "c:/Users/Ze.PORTATILZE/Desktop/Material_MEEC/4ano/1semestre/Aprendizagem_Computacional/Quantile_regression_Losses/report/relatorio_final.tex" 1798657710 40909 f053d9123697ddbb23db563dfb6fec12 ""
-  "relatorio_final.aux" 1798657717 20114 4a4ab886619cc498f5ef0a55f0cd25cc "pdflatex"
-  "relatorio_final.out" 1798657717 3801 5bc9dc506a1cdda1a9244d372abe4d56 "pdflatex"
-  "relatorio_final.tex" 1798657710 40909 f053d9123697ddbb23db563dfb6fec12 ""
+  "c:/Users/Ze.PORTATILZE/Desktop/Material_MEEC/4ano/1semestre/Aprendizagem_Computacional/Quantile_regression_Losses/report/relatorio_final.tex" 1798710739 40743 da976dd9eb156c84fcc534228ca98241 ""
+  "relatorio_final.aux" 1798710747 20114 40cabde62134427459acf7f95b2e98bb "pdflatex"
+  "relatorio_final.out" 1798710747 3801 396e800ad0b3772824e9cb91d6b4e1b4 "pdflatex"
+  "relatorio_final.tex" 1798710739 40743 da976dd9eb156c84fcc534228ca98241 ""
   (generated)
   "relatorio_final.aux"
   "relatorio_final.fls"
